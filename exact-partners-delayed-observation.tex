@@ -1,0 +1,2046 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[Exact partners with hidden signs]
+{Exact partners with nearly a full gap of hidden signs}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim
+Benin School of Computer Science and Engineering, The Hebrew
+University of Jerusalem, Jerusalem, Israel. Work done while in
+research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{60D05, 28A80, 60J80}
+\keywords{Random Cantor set, diagonal projection, Hausdorff gauge,
+branching process, delayed observation}
+
+\begin{document}
+
+\begin{abstract}
+At each dyadic square choose one of the two opposite pairs of
+children independently and with equal probabilities. Keep both
+children except at prescribed depths, where a rule keeps one.
+We study the points of the limit set that have a distinct partner
+with the same diagonal projection. Suppose that the ordinary gap
+preceding a marked split has length \(b\), and that the choice must
+be prescribed before its last \(d\) ordinary layers are observed.
+We give an upper Hausdorff gauge with correction of order
+\(4^{-d}\) per mark. For one deterministic rule we obtain infinite
+measure with a correction of order
+\(4^{-d}2^{-C\sqrt b}\) per mark, provided at least
+\(C'\sqrt b\) layers of the gap can be observed. The lower bound
+uses a change of direction at a vacant pair of neighbouring
+projected sites and a matching of descendants with equal
+projected centres.
+\end{abstract}
+
+\maketitle
+\pagestyle{headings}
+\markboth{EXACT PARTNERS}{DELAYED OBSERVATION}
+
+\section{Introduction}\label{sec:intro}
+
+A random Cantor set in the square is thinned at sparse depths by a
+rule that has seen only part of the recent randomness. How large
+can the set of its points be which share a line of slope \(1\) or
+\(-1\) with a second point of the set? We study this at the
+critical exponent, for marks spaced a double logarithm apart. If
+the rule sees about \(\sqrt b\) layers of each preceding gap of
+\(b\) layers, the set can still have infinite measure in the
+critical gauge. Hiding further layers is paid for by a correction
+to the gauge at each mark. With \(d\) layers hidden it is of order
+\(4^{-d}\) in our upper bound and \(4^{-d}2^{-C\sqrt b}\) in our
+lower bound, so the two gauges of Theorem~\ref{thm:main} do not
+match, and both bounds are proved for the spacing
+\eqref{eq:schedule}.
+
+A planar random Cantor set can have exceptional diagonal
+projections even when its construction is symmetric in the two
+coordinates. Chang, Shmerkin and Suomala
+\cite[preprint version, Remark~4.14]{CSS} give a grid construction in which a
+particular diagonal meets the construction at every level.
+For independent dyadic fractal percolation with retention
+probability \(1/2\), Shmerkin and Suomala
+\cite[Theorem~1.3(C)--(D)]{SS} bound the largest number of surviving
+squares met by a line and prove that, conditional on survival,
+some horizontal slice has positive measure for the gauge
+\(\log\log(1/r)/\log(1/r)\).
+
+Here the two children of a square occupy opposite corners.
+At certain depths one of these children is discarded. We ask how
+much of the resulting set belongs to a diagonal fibre containing
+at least two points, when the decision at each such depth has
+to be made before some of the preceding signs are known.
+The set being measured is a union over fibres, and the decision
+can depend on the observed parts of both descendant families.
+
+Write \phantomsection\label{nt:E}\(E\) for the limit set of
+Section~\ref{sec:model}. For a point \(x\) with coordinates
+\phantomsection\label{nt:xone}\(x_1\) and
+\phantomsection\label{nt:xtwo}\(x_2\), put
+\phantomsection\label{nt:D}\(D_\pm(x)=x_1\pm x_2\).
+The partner sets \phantomsection\label{nt:Ppm}\(P_\pm\) are
+\[
+ P_\pm=\{x\in E:\text{ there is }y\in E,\ y\ne x,\
+                       D_\pm(y)=D_\pm(x)\}.
+\]
+Put \phantomsection\label{nt:P}\(P=P_+\cup P_-\).
+
+A depth \phantomsection\label{nt:n}\(n\) is a nonnegative
+integer, with a split counted at the depth of its parent.
+For each \phantomsection\label{nt:i}\(i\ge1\), let
+\phantomsection\label{nt:mi}\(m_i\) be the depth of the
+\(i\)-th mark, where \(m_1<m_2<\cdots\) are deterministic.
+Fix \phantomsection\label{nt:A}\(A\ge1\).
+Write \phantomsection\label{nt:mnext}\(m_{i+1}\) for the next
+marked depth. With the schedule function
+\phantomsection\label{nt:g}\(g(n)\) defined below, we assume
+that the spacing formula holds eventually,
+\begin{equation}\label{eq:schedule}
+ g(n)=\log_2\log_2(n+16),\qquad
+ m_{i+1}-m_i=\lceil A g(m_i)\rceil .
+\end{equation}
+For \(i\ge2\), the preceding ordinary gap has length
+\phantomsection\label{nt:b}\(b_i=m_i-m_{i-1}-1\).
+All sums involving preceding gaps or their delays omit the
+first mark. Write \phantomsection\label{nt:f}\(f(n)=\#\{i:m_i<n\}\),
+counting all marks.
+The prescribed delays \phantomsection\label{nt:d}\(d_i\)
+are deterministic integers satisfying \(1\le d_i\le b_i\)
+eventually. At the deadline
+\phantomsection\label{nt:deadline}\(m_i-d_i\) the rule has
+observed the first \phantomsection\label{nt:visible}\(b_i-d_i\)
+ordinary layers of the gap. It must prescribe a direction for
+every potential parent, including those whose activity is unknown.
+
+Put \phantomsection\label{nt:beta}\(\beta_0=\log_2(3/2)\).
+For a nonnegative nondecreasing function
+\phantomsection\label{nt:w}\(w\) on the nonnegative integers,
+define the gauge \phantomsection\label{nt:H}\(H_w\) at dyadic
+radii by
+\begin{equation}\label{eq:gauge}
+ H_w(2^{-n})=
+ \sup_{\substack{u\in\mathbb Z\\u\ge n}}
+       2^{-u+(1+\beta_0)f(u)-w(u)} .
+\end{equation}
+Set \(H_w(0)=0\), interpolate linearly in the radius between
+successive dyadic radii, and extend constantly above \(1\).
+We denote Hausdorff measure by
+\phantomsection\label{nt:Hausdorff}\(\mathcal H\), with the
+cost as a superscript. For a gauge
+\phantomsection\label{nt:gauge}\(H\), write
+\phantomsection\label{nt:haus}\(\mathcal H^H\) for Hausdorff
+measure with cost \(H(\operatorname{diam} F)\) for a covering
+set \phantomsection\label{nt:cover}\(F\), where
+\phantomsection\label{nt:diam}\(\operatorname{diam}\) denotes
+Euclidean diameter.
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:schedule} and the observation rule above.
+There are positive constants
+\phantomsection\label{nt:C1}\(C_1\),
+\phantomsection\label{nt:c2}\(c_2\),
+\phantomsection\label{nt:C2}\(C_2\) and
+\phantomsection\label{nt:C3}\(C_3\) with the following properties.
+Define the upper correction
+\phantomsection\label{nt:w1}\(w_1\) and the lower correction
+\phantomsection\label{nt:w2}\(w_2\) by the following sums,
+omitting the first mark and a fixed finite number of subsequent
+marks in both,
+\begin{align}
+ w_1(n)&=C_1\sum_{m_i<n}4^{-d_i},
+ \label{eq:w1}\\
+ w_2(n)&=c_2\sum_{m_i<n}4^{-d_i}2^{-C_2\sqrt{b_i}}.
+ \label{eq:w2}
+\end{align}
+For each fixed admissible rule, the gauge
+\phantomsection\label{nt:Hwone}\(H_{w_1}\) satisfies
+\begin{equation}\label{eq:upper}
+                    \mathcal H^{H_{w_1}}(P)=0
+                  \qquad\text{almost surely}.
+\end{equation}
+If
+\begin{equation}\label{eq:read}
+                 b_i-d_i\ge C_3\sqrt{b_i}
+                 \qquad\text{eventually},
+\end{equation}
+there is a deterministic admissible rule for which the gauge
+\phantomsection\label{nt:Hwtwo}\(H_{w_2}\) satisfies
+\begin{equation}\label{eq:lower}
+                    \mathcal H^{H_{w_2}}(P_+)=\infty
+                  \qquad\text{almost surely}.
+\end{equation}
+If \(d_i/b_i\) tends to
+\phantomsection\label{nt:theta}\(\theta\in[0,1]\), the corrections
+in \eqref{eq:w1}--\eqref{eq:w2} satisfy
+\begin{equation}\label{eq:scale}
+ w_j(n)=f(n)\,2^{-(2A\theta+o(1))g(n)},\qquad j=1,2 .
+\end{equation}
+\end{theorem}
+
+Write \phantomsection\label{nt:H0}\(H_0\) for the gauge with \(w=0\).
+
+\begin{corollary}\label{cor:read}
+There is a deterministic rule with
+\(\mathcal H^{H_0}(P_+)=\infty\) almost surely which, at each
+sufficiently late mark, uses only the earlier history and the
+first \(\lceil C_3\sqrt{b_i}\rceil\) ordinary layers of the
+current gap.
+\end{corollary}
+
+\begin{proof}
+Take \(d_i=b_i-\lceil C_3\sqrt{b_i}\rceil\) for sufficiently
+large \(i\). Then \eqref{eq:read} holds and
+\(H_{w_2}\le H_0\).
+\end{proof}
+
+The paper~\cite{Companion} treats rules that see all signs through
+the current depth, for general slowly growing gaps. It shows that
+the gauges comparable to \(2^{-n+(1+\beta)f(n)}\), with \phantomsection\label{nt:betagen}\(\beta\ge0\), give the partner
+set zero measure for every such rule when \(\beta<\beta_0\), and
+infinite measure for a parity rule when \(\beta>\beta_0\). The
+exponent \(\beta=\beta_0\), whose gauge is \(H_0\), is left open
+there. By Corollary~\ref{cor:read}, for the spacing
+\eqref{eq:schedule} there is such a rule with infinite measure at
+this exponent, and it needs to read only part of each gap.
+
+In a causal model allowing observation of the current split,
+the rule can use its sign when choosing a child. Here the
+direction table is fixed before even the last \(d_i\) ordinary
+layers preceding that split have been observed.
+At a later deadline the rule may use earlier signs that were
+hidden when that decision was made. In a model with permanent
+concealment these signs would remain unavailable, so the
+admissibility of the construction below would require a
+separate argument.
+
+There is a gap between the two gauges in
+Theorem~\ref{thm:main}. In particular, the theorem does not
+determine the least number of readable layers sufficient for
+\eqref{eq:lower}. The factor \(4^{-d_i}\) in the upper
+bound comes from the variation of a linearly interpolated
+profile. For the lower bound we use a vacancy in one family
+to improve the choice in the other. Producing the vacancy
+and controlling the number of competitors at its neighbouring
+sites account for the additional factor
+\(2^{-C_2\sqrt{b_i}}\).
+
+\section{Model}\label{sec:model}
+
+Start with the closed unit square. At every potential dyadic
+square independently choose one of its two pairs of diagonally
+opposite children, with probabilities \(1/2,1/2\).
+We call this choice the sign of the square and the chosen
+children its natural children. Each pair has one left child
+and one right child. At an ordinary split retain both natural
+children. At a marked split retain the natural child in the
+prescribed horizontal direction. The active squares at a depth
+are the retained descendants of the initial square. The
+intersection of the successive unions of active squares is \(E\).
+Figure~\ref{fig:model} shows one sample.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\textwidth]{fig_model.pdf}
+\caption{Left: one sample of the construction to depth \(7\), with
+the active squares of depths \(2\), \(4\) and \(7\) in light grey,
+grey and black. The depths \(1\) and \(4\) are marked. They are
+chosen for the picture and not by \eqref{eq:schedule}. At a marked
+split the right child is kept at an even index and the left child
+at an odd index. Right: the number of active squares of depth \(7\)
+at each index of their centres. Of the \(32\) squares, \(18\)
+share their index with another square.}
+\label{fig:model}
+\end{figure}
+
+Let \phantomsection\label{nt:F}\(\mathcal F_n\) be generated
+by all signs at depths
+strictly less than \(n\), together with an independent random
+seed if one is used. A rule is admissible when its entire
+direction table at \(m_i\) is measurable with respect to
+\phantomsection\label{nt:Fdeadline}\(\mathcal F_{m_i-d_i}\)
+for all sufficiently large \(i\).
+At the finitely many earlier marks the choices can be fixed
+in advance. Allowing other choices there has no effect on the
+upper bound, by taking the finite union over their possible
+tables.
+
+For a square of side \(2^{-n}\) with centre
+\phantomsection\label{nt:centre}\(z\), its index in the chosen
+projection is the integer
+\phantomsection\label{nt:j}\(j=2^nD_\pm(z)\).
+Its natural child indices are
+\begin{equation}\label{eq:children}
+       (2j,2j)\quad\text{or}\quad(2j-1,2j+1),
+\end{equation}
+with equal probabilities. In the second case the smaller
+index is the left child. We treat the projections separately.
+No independence of the two projections is required.
+
+For two disjoint families at the same depth, let
+\phantomsection\label{nt:X}\(X\) and
+\phantomsection\label{nt:Y}\(Y\) be their count arrays.
+At each site \(j\) in the integer lattice
+\phantomsection\label{nt:integers}\(\mathbb Z\), the counts are
+\phantomsection\label{nt:Xj}\(X_j\) and
+\phantomsection\label{nt:Yj}\(Y_j\), respectively.
+Disjointness refers to distinct squares in the dyadic tree.
+Their closures may meet.
+
+Write \phantomsection\label{nt:realLine}\(\mathbb R\) for the
+real line. Let \phantomsection\label{nt:bar}\(\bar X\) and
+\phantomsection\label{nt:barY}\(\bar Y\) be the piecewise
+linear interpolants on the integer grid, with real argument
+\phantomsection\label{nt:realarg}\(v\in\mathbb R\).
+The entries immediately to the right of \(X_j,Y_j\) are
+\phantomsection\label{nt:Xright}\(X_{j+1}\) and
+\phantomsection\label{nt:Yright}\(Y_{j+1}\).
+Define the pair energy \phantomsection\label{nt:I}\(I\),
+the cubic integral \phantomsection\label{nt:T}\(T\) and its
+symmetrization \phantomsection\label{nt:U}\(U\) by
+\begin{align}
+ I(X,Y)&=6\int_{\mathbb R}\bar X(v)\bar Y(v)\,dv
+   =\sum_j X_j(4Y_j+Y_{j-1}+Y_{j+1}), \label{eq:I}\\
+ T(X,Y)&=\int_{\mathbb R}\bar X(v)^2\bar Y(v)\,dv,
+ \qquad U(X,Y)=T(X,Y)+T(Y,X). \label{eq:U}
+\end{align}
+The forward difference \phantomsection\label{nt:delta}\(\Delta\)
+acts by \phantomsection\label{nt:deltaX}\(\Delta X_j=X_{j+1}-X_j\)
+and \phantomsection\label{nt:deltaY}\(\Delta Y_j=Y_{j+1}-Y_j\).
+Write \phantomsection\label{nt:unit}\(\mathbf1_r\) for the
+unit array at index \(r\) and
+\phantomsection\label{nt:indicator}\(\mathbf1_{\{G\}}\) for
+the indicator of an event \(G\).
+
+We use \phantomsection\label{nt:prob}\(\mathbb P\) for
+probability and \phantomsection\label{nt:expect}\(\mathbb E\)
+for expectation. Estimates starting from given families are
+conditional on the history that specifies them.
+
+The letters \phantomsection\label{nt:C}\(C\),
+\phantomsection\label{nt:Cprime}\(C'\) and
+\phantomsection\label{nt:c}\(c\) denote positive constants
+that may change at successive occurrences. Subscripts indicate
+allowed dependence. In comparisons of quantities
+\phantomsection\label{nt:Fbound}\(F\) and
+\phantomsection\label{nt:Gbound}\(G\ge0\), the notation
+\phantomsection\label{nt:O}\(F=O(G)\) means \(|F|\le CG\),
+and \phantomsection\label{nt:asymp}\(F\asymp G\) means
+\(cG\le F\le CG\). The notation
+\phantomsection\label{nt:little}\(o(1)\) denotes a quantity
+tending to zero. For positive quantities,
+\phantomsection\label{nt:sim}\(F\sim G\) means \(F/G\to1\).
+Unrestricted site sums are over \(\mathbb Z\).
+
+\section{Ordinary descendants and interpolation}
+\label{sec:ordinary}
+
+Start with one square of index
+\phantomsection\label{nt:rootindex}\(r\) and take
+\phantomsection\label{nt:steps}\(a\) ordinary steps.
+Let \phantomsection\label{nt:Nroot}\(N_r^a(j)\) count its
+descendants at index \(j\), and put
+\phantomsection\label{nt:q}\(q=2^a\).
+The mean profile \phantomsection\label{nt:tent}\(p_r(j)\)
+is the tent
+\begin{equation}\label{eq:tent}
+ p_r(j)=\mathbb E N_r^a(j)
+       =(1-|j/q-r|)_+,\qquad \sum_r p_r(j)=1 .
+\end{equation}
+Here \phantomsection\label{nt:positive}\(v_+=\max(v,0)\).
+Indeed, at an even index the
+one-step mean copies the parent count, and at an odd index
+it averages the two neighbouring parent counts. Iteration
+gives \eqref{eq:tent}.
+
+\begin{lemma}\label{lem:ordinary}
+Uniformly in \(j\) and \(a\ge0\),
+\begin{align}
+ \sum_r\mathbb P(N_r^a(j)>0)&\le C/(a+1),\label{eq:hit}\\
+ \sum_r\mathbb E|N_r^a(j)-N_r^a(j+1)|
+       &\le C/\sqrt{a+1},\label{eq:diff}\\
+ \mathbb E N_r^a(j)^2&\le 1+a.\label{eq:second}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Propagate the probability of hitting a fixed terminal index
+backwards, starting from its indicator.
+Let \phantomsection\label{nt:hits}\(h_i\) be the current
+hitting probability from site \(i\). The central value
+\phantomsection\label{nt:heven}\(h_{2r}\) and its neighbours
+\phantomsection\label{nt:hleft}\(h_{2r-1}\) and
+\phantomsection\label{nt:hright}\(h_{2r+1}\) give the
+probability one step earlier at \(r\) as
+\[
+ \tfrac12(2h_{2r}-h_{2r}^2)
+ +\tfrac12(h_{2r-1}+h_{2r+1}-h_{2r-1}h_{2r+1}).
+\]
+This follows from independence of the two child subtrees.
+The sum \phantomsection\label{nt:mass}\(s=\sum_i h_i\) is
+at most one by \eqref{eq:tent}, and at most two adjacent
+entries are positive. The decrease involves the squared
+central probability \phantomsection\label{nt:hevensq}\(h_{2r}^2\)
+and equals
+\[
+       \tfrac12\sum_r(h_{2r}^2+h_{2r-1}h_{2r+1}).
+\]
+If the even mass is at least \(s/2\), the decrease is at
+least one eighth of the squared mass
+\phantomsection\label{nt:masssq}\(s^2\).
+Otherwise a single odd entry exceeds \(s/2\).
+It gives each of the two neighbouring parents probability
+at least \(s/4\). One parent has even index, so the next
+decrease is at least \(s^2/32\). Every two steps the
+reciprocal of the remaining positive mass increases by at
+least \(1/32\). This proves \eqref{eq:hit}.
+
+For \eqref{eq:diff}, expose the levels successively and take
+conditional expectations of \(N_r^a(j)-N_r^a(j+1)\).
+At a split followed by \(v\) further steps, the absolute
+difference of the two target means from either child is
+at most \(2^{-v}\), by \eqref{eq:tent}. Only boundedly many
+parent indices can contribute, since a target must be within
+one unit of the parent index in parent units. The conditional
+variances add over distinct parents. Summing their expectations
+over the starting index \(r\) costs at most \(C4^{-v}\),
+because the expected counts at each parent index sum to one.
+
+The sum over \(r\) of the squared initial conditional means
+is bounded by \eqref{eq:tent}. Orthogonality of the increments
+therefore gives
+\[
+ \sum_r\mathbb E\bigl(N_r^a(j)-N_r^a(j+1)\bigr)^2\le C.
+\]
+The difference vanishes unless at least one target is hit.
+Cauchy--Schwarz and \eqref{eq:hit} give \eqref{eq:diff}.
+
+To prove \eqref{eq:second}, sum over possible terminal
+horizontal words reaching \(j\). Conditional on the signs
+of one such path, each of its \(a\) sibling subtrees
+contributes at most one in expectation by \eqref{eq:tent}.
+The path contributes one. Multiplication by the expected
+number of paths reaching \(j\), which is at most one,
+proves the assertion.
+\end{proof}
+
+For two arrays \(x,y\) write
+\phantomsection\label{nt:xj}\(x_j\) and
+\phantomsection\label{nt:yj}\(y_j\) for their entries at \(j\),
+and \phantomsection\label{nt:xnext}\(x_{j+1}\) and
+\phantomsection\label{nt:ynext}\(y_{j+1}\) for the next entries.
+Define the equal-site sum
+\phantomsection\label{nt:S}\(S(x,y)\) and the adjacent-site sum
+\phantomsection\label{nt:N}\(N(x,y)\) by
+\[
+ S(x,y)=\sum_jx_jy_j,\qquad
+ N(x,y)=\sum_j(x_jy_{j+1}+x_{j+1}y_j).
+\]
+
+\begin{lemma}\label{lem:interpolation}
+If \(x,y\) descend from \(X,Y\) by \(a\) ordinary steps,
+then
+\begin{align}
+ \mathbb E(4S(x,y)+N(x,y))&=qI(X,Y),\label{eq:double}\\
+ \mathbb E(2S(x,y)-N(x,y))
+       &=q^{-1}\sum_j\Delta X_j\Delta Y_j.\label{eq:signed}
+\end{align}
+Moreover,
+\begin{equation}\label{eq:grad}
+             \left|\sum_j\Delta X_j\Delta Y_j\right|
+                        \le I(X,Y).
+\end{equation}
+For \(a\ge1\) one also has
+\begin{equation}\label{eq:equal}
+                    \mathbb E S(x,y)\ge qI(X,Y)/8.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The mean arrays are \(\bar X(j/q)\) and \(\bar Y(j/q)\).
+They factor in mixed products by independence. Linear
+interpolation of these means gives \(\bar X(v/q)\) and
+\(\bar Y(v/q)\) on the whole real line. A change of variable
+in \eqref{eq:I} proves \eqref{eq:double}.
+
+For arbitrary finite arrays,
+\[
+ 2S(x,y)-N(x,y)=\sum_j\Delta x_j\Delta y_j.
+\]
+Each original interval contributes \(q\) differences of
+size \(\Delta X_j/q\) and \(\Delta Y_j/q\) in the two mean
+arrays. This proves \eqref{eq:signed}.
+Expanding the differences gives
+\[
+ \left|\sum_j\Delta X_j\Delta Y_j\right|
+ \le 2S(X,Y)+N(X,Y)\le I(X,Y).
+\]
+After a single ordinary step the expected equal-site sum is
+\(\tfrac32 S(X,Y)+\tfrac14 N(X,Y)\ge I(X,Y)/4\).
+Apply this at the last step and use \eqref{eq:double}
+for the preceding \(a-1\) steps.
+\end{proof}
+
+\section{An upper bound at a delayed mark}\label{sec:upper}
+
+Consider \phantomsection\label{nt:gap}\(b\ge1\) ordinary
+steps followed by a marked split. Write
+\phantomsection\label{nt:delay}\(d\) for the number of hidden
+ordinary steps, \(1\le d\le b\). The number of observed steps is
+\phantomsection\label{nt:readlength}\(b-d\), and the hidden
+refinement factor is \phantomsection\label{nt:Q}\(Q=2^d\).
+Let \phantomsection\label{nt:xy}\(x\) and
+\phantomsection\label{nt:y}\(y\) be the two count arrays
+immediately before the mark, and
+\phantomsection\label{nt:prime}\(x'\) and
+\phantomsection\label{nt:yprime}\(y'\) the retained arrays
+after it.
+
+\begin{proposition}\label{prop:upper}
+For every admissible table of directions,
+\begin{equation}\label{eq:oneupper}
+ \mathbb E I(x',y')
+ \le 2^b(2/3+C4^{-d})I(X,Y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Condition on the information at the deadline. Consider one
+pair of squares there, with indices \(r,s\).
+A separation of at least two persists at every subsequent
+step by \eqref{eq:children}, so such pairs give zero.
+For the remaining pairs the conditional mean arrays
+\phantomsection\label{nt:ptent}\(p\) and
+\phantomsection\label{nt:ztent}\(z\) at the mark have entries
+\phantomsection\label{nt:pz}\(p_j\) and
+\phantomsection\label{nt:zj}\(z_j\) given by
+\[
+       p_j=(1-|j/Q-r|)_+,\qquad z_j=(1-|j/Q-s|)_+.
+\]
+
+Use \phantomsection\label{nt:tu}\(t_j\) and
+\phantomsection\label{nt:uj}\(u_j\) for the two directions
+at site \(j\), with \(+1\) denoting right and \(-1\) left.
+When the table assigns different directions to different
+potential parents at the same site, first average the
+directions with weights their probabilities of arrival,
+dividing by the corresponding mean count. At a zero mean
+the direction can be arbitrary. The expected mixed score
+is affine in each averaged direction separately.
+Independently rounding each entry to a sign with the
+specified mean preserves the score in expectation.
+It suffices to prove the bound for sign arrays.
+
+The following entries are the expected values of the kernel
+in \eqref{eq:I} after one marked split of the two parents.
+For the adjacent case the first site is on the left.
+\[
+\begin{array}{ccc}
+\toprule
+\text{Directions}&\text{Same site}&\text{Adjacent sites}\\
+\midrule
+(+,+)&5/2&1/4\\
+(+,-)&3/2&3/2\\
+(-,+)&3/2&0\\
+(-,-)&5/2&1/4\\
+\bottomrule
+\end{array}
+\]
+Indeed, at a parent of index \(j\) and direction \(t\), the
+retained index is \(2j\) or \(2j+t\), with equal
+probabilities. Averaging the kernel over the four pairs
+of possibilities gives the entries.
+
+At site \(j+1\) the entries are
+\phantomsection\label{nt:pright}\(p_{j+1}\) and
+\phantomsection\label{nt:zright}\(z_{j+1}\), with directions
+\phantomsection\label{nt:tright}\(t_{j+1}\) and
+\phantomsection\label{nt:uright}\(u_{j+1}\), respectively.
+Define the two centred-difference terms
+\phantomsection\label{nt:aedge}\(a_j\) and
+\phantomsection\label{nt:eedge}\(e_j\) by
+\[
+ a_j=p_j(z_{j+1}-z_{j-1}),\qquad
+ e_j=z_j(p_{j+1}-p_{j-1}).
+\]
+With the nonnegative penalty
+\phantomsection\label{nt:penalty}\(D\) specified below,
+the expected score of the pair equals
+\begin{equation}\label{eq:score}
+ \tfrac52 S(p,z)+\tfrac34 N(p,z)
+     +\tfrac38\sum_j(t_ja_j+u_je_j)-D,
+\end{equation}
+where
+\begin{align*}
+ D=\sum_j\bigl(&p_jz_j\mathbf1_{\{t_j\ne u_j\}}
+   +\tfrac12 p_jz_{j+1}\mathbf1_{\{t_j=u_{j+1}\}}\\
+   &+\tfrac12 z_jp_{j+1}\mathbf1_{\{u_j=t_{j+1}\}}\bigr).
+\end{align*}
+
+The total variation of \(p\) is two. The centred difference
+of \(z\) has supremum at most \(2/Q\) and variation at
+most \(8/Q\), since the first differences of a tent are
+constant on either side of its peak and zero outside its
+support. Thus
+\(\sum_j|a_{j+1}-a_j|\le C/Q\). Shifting a sum by one
+site gives
+\begin{align*}
+ \sum_jt_ja_j
+ &=\tfrac12\sum_j(t_j+t_{j+1})a_j+O(1/Q)\\
+ &\le\sum_{j:t_j=t_{j+1}}|a_j|+O(1/Q).
+\end{align*}
+The sites with \(p_j\le2/Q\) contribute \(O(1/Q)\), since
+each term is at most \(4/Q^2\) on \(O(Q)\) sites.
+Among sites with a nonzero centred difference of \(z\), only
+a bounded number have \(z_{j+1}\le32/Q\), each contributing
+at most \(2/Q\). On the remaining sites
+\[
+     p_{j+1}\ge p_j/2,\qquad
+     |a_j|\le 2p_j/Q\le p_jz_{j+1}/16 .
+\]
+When \(t_j=t_{j+1}\), either \(t_j=u_{j+1}\) or
+\(u_{j+1}\ne t_{j+1}\). The corresponding edge or site
+term in \(D\) is at least \(8|a_j|\).
+Distinct indices use distinct terms in this argument.
+Consequently
+\[
+       \sum_jt_ja_j\le D/8+O(1/Q).
+\]
+Exchanging the two families gives the same bound for
+\(\sum_j u_je_j\). The final two terms of \eqref{eq:score}
+together are therefore at most \(C/Q\).
+
+By Lemma~\ref{lem:interpolation},
+\begin{align}
+ \tfrac52 S(p,z)+\tfrac34N(p,z)
+ &=\tfrac23 QI(\mathbf1_r,\mathbf1_s)
+   -\frac1{12Q}\sum_j
+       \Delta(\mathbf1_r)_j\Delta(\mathbf1_s)_j.
+ \label{eq:basepair}
+\end{align}
+Each eligible pair has kernel at least one. Summing
+\eqref{eq:basepair} and the error over pairs proves a
+bound of \(Q(2/3+CQ^{-2})\) times the energy at the
+deadline. The preceding \(b-d\) ordinary steps multiply
+the expected energy by \(2^{b-d}\) by
+\eqref{eq:double}.
+\end{proof}
+
+\begin{remark}\label{rem:single}
+For one pair of squares at the deadline the largest value of
+\eqref{eq:score} over all direction tables can be computed
+exactly, because the score couples only neighbouring sites.
+Figure~\ref{fig:single} shows it for \(1\le d\le 10\), together
+with the value for the alternating table. For neighbouring
+squares the largest value equals \(QI(\mathbf1_r,\mathbf1_s)\)
+times \(2/3+4^{-d}/3\) when \(3\le d\le 10\), so for these \(d\)
+the excess over \(2/3\) has the order allowed by
+Proposition~\ref{prop:upper}. For coincident squares it is below
+\(2QI(\mathbf1_r,\mathbf1_s)/3\) when \(3\le d\le 10\). The
+alternating table gives the factors \(2/3-4^{-d}/24\) and
+\(2/3+4^{-d}/12\) in the two cases, as \eqref{eq:baseline}
+predicts. A table with the same direction at every site gives,
+for coincident squares and \(d=10\), a factor within \(10^{-6}\)
+of \(1/2\).
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\textwidth]{fig_single_mark.pdf}
+\caption{One pair of squares \(r,s\) at the deadline, with
+\(Q=2^d\). The vertical axis shows \(4^d\) times the excess of
+score\({}/(QI(\mathbf1_r,\mathbf1_s))\) over \(2/3\), for the
+largest value over all direction tables and for the alternating
+table. Left: \(r=s\). Right: \(|r-s|=1\).}
+\label{fig:single}
+\end{figure}
+
+For estimates depending on the schedule parameter \(A\), we
+use \phantomsection\label{nt:cA}\(c_A\) and
+\phantomsection\label{nt:CA}\(C_A\) for positive constants,
+\phantomsection\label{nt:OA}\(O_A(\cdot)\) for an upper bound
+and \phantomsection\label{nt:asympA}\(\asymp_A\) for a
+two-sided comparison.
+
+\begin{lemma}\label{lem:spacing}
+For either correction \(w\) in Theorem~\ref{thm:main},
+\begin{equation}\label{eq:comparable}
+ 2^{-n+(1+\beta_0)f(n)-w(n)}
+ \le H_w(2^{-n})
+ \le 2^{1+\beta_0}2^{-n+(1+\beta_0)f(n)-w(n)}
+\end{equation}
+for all sufficiently large \(n\). Consecutive dyadic gauge
+ratios are bounded. Moreover,
+\begin{equation}\label{eq:many}
+ f(n)\sim \frac{n}{Ag(n)},\qquad
+ \sum_{m_i<n}4^{-d_i}\ge
+        c_A\frac{n}{g(n)}4^{-Ag(n)},\qquad
+ w_2(n)\ge n^{1-o(1)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Eventually the distance between successive marks exceeds
+\(2(1+\beta_0)\). An interval of length \(v\) then contains
+at most \(1+v/(2(1+\beta_0))\) marks.
+Monotonicity of \(w\) in \eqref{eq:gauge} gives
+\eqref{eq:comparable}. Both corrections have bounded
+increments, proving the ratio assertion.
+
+Uniformly for \(\sqrt n\le v\le n\) one has
+\(g(v)=g(n)+O(1)\). In this range all the gaps between
+marks have length \(Ag(n)+O_A(1)\).
+There are at most \(O(\sqrt n)\) earlier marks.
+Counting the remaining ones proves the formula for \(f(n)\).
+In the last half of the interval there are at least
+\(c_A n/g(n)\) marks and \(d_i\le b_i\le Ag(n)+O_A(1)\).
+This proves the second estimate of \eqref{eq:many}.
+For \(w_2\) the same count has the additional factor
+\(2^{-O_A(\sqrt{g(n)})}\). Since \(g(n)=o(\log_2 n)\),
+it gives the last estimate. In particular the gauges tend
+to zero at zero.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:upper}]
+Fix two distinct starting squares at a common depth and
+condition on their arrival. For one projection, denote the
+energy of their descendants at depth \(n\) by
+\phantomsection\label{nt:In}
+\(I_n\). Apply Proposition~\ref{prop:upper} over the complete
+gaps and their marks, and \eqref{eq:double} on the final
+ordinary segment. A first incomplete gap and finitely many
+exceptions cost only a constant depending on the starting
+depth. Denote such constants by
+\phantomsection\label{nt:Cstart}\(C_{\rm start}\) and
+\phantomsection\label{nt:Cstartprime}\(C'_{\rm start}\).
+Since \(2/3=2^{-\beta_0}\),
+\[
+ \mathbb E I_n\le C_{\rm start}
+ 2^{n-(1+\beta_0)f(n)+C\sum_{m_i<n}4^{-d_i}}.
+\]
+The conditioning at each deadline includes all the observed
+history, so decisions coordinated with other families are
+allowed.
+
+The projected image of a square in side-length units is
+the interval of radius one about its index. At separation
+two a common projected value must occur at extreme corners
+of both squares. The union of these corners over all depths
+is countable. At greater separation there is no common
+value. In the remaining cases each pair is counted at least
+once by \(I_n\). Subdivide the first square of every such
+pair into four squares of diameter less than \(2^{-n}\).
+By \eqref{eq:comparable} the expected total cost is at most
+\[
+       C'_{\rm start}
+       2^{-(C_1-C)\sum_{m_i<n}4^{-d_i}}.
+\]
+Choose \(C_1>C+1\). These costs are summable in \(n\) by
+\eqref{eq:many}, so the actual costs tend to zero almost
+surely. The exceptional corners have zero gauge measure.
+Distinct endpoints lie in distinct squares at some common
+depth. A countable union over starting pairs and the two
+projections proves \eqref{eq:upper}.
+\end{proof}
+
+\section{A cubic estimate for the matching}
+\label{sec:cubic}
+
+The energy \(I\) counts pairs with multiplicity. We use \(U\)
+to control the cost of requiring a matching in which each
+square occurs at most once.
+
+\begin{proposition}\label{prop:cubic}
+With the notation of Section~\ref{sec:upper}, set \(q=2^b\).
+For \(b\ge1\),
+\begin{align}
+ \mathbb E U(x,y)&\le
+ Cq\bigl(U(X,Y)+(b+1)I(X,Y)\bigr),\label{eq:cubicbefore}\\
+ \mathbb E U(x',y')&\le q\bigl(
+ (1/2+C/\sqrt b)U(X,Y)+C(b+1)I(X,Y)\bigr).
+ \label{eq:cubicafter}
+\end{align}
+These estimates hold even if the retained children at the
+mark are chosen using the signs of that split.
+\end{proposition}
+
+\begin{proof}
+Expand \(T(X,Y)\) into ordered triples of squares, the first
+two from \(X\). Integration of three linear basis functions
+gives coefficient \(1/2\) when all indices coincide and
+\(1/12\) for each ordered pattern using both ends of a unit
+edge. Other coefficients are zero. Since separation at least
+two persists, only triples of initial span at most one can
+contribute. There are at most \(12T(X,Y)\) such triples.
+At most \(I(X,Y)\) repeat the same first-family square in
+the first two positions.
+
+For a repeated square the expected product of its counts
+at any two specified sites is at most \(1+b\) by
+\eqref{eq:second} and Cauchy--Schwarz. The other family
+is independent and has mean at most one at a site.
+For a bound after the mark allow both natural children and
+use the same estimate with \(b+1\) ordinary steps. There are
+\(O(q)\) possible sites and boundedly many patterns per site.
+This gives the additive error in both estimates. Before
+the mark distinct roots give expected products at most one,
+proving \eqref{eq:cubicbefore} after exchanging the families.
+
+For the sharper estimate after the mark, distinguish three
+different initial squares, denoted by \(r,s,v\) even if
+their indices agree. Use \(p_r(j)\) for the mean count
+from the square \(r\), as in \eqref{eq:tent}.
+Similarly, \phantomsection\label{nt:pfroms}\(p_s\) and
+\phantomsection\label{nt:pfromv}\(p_v\) are the mean counts
+from \(s\) and \(v\). Write
+\phantomsection\label{nt:countfromr}\(N_r^b\) for the count
+array from \(r\) after \(b\) ordinary steps.
+Among these descendants at \(j\), let
+\phantomsection\label{nt:dup}\(D_j^r\) count those with
+duplicated natural child indices and
+\phantomsection\label{nt:sep}\(F_j^r\) those with separated
+indices. Each count has mean \(p_r(j)/2\).
+Given the ordinary count, each type has a binomial marginal.
+The expected absolute fluctuation from half the count is at
+most
+\[
+ \tfrac12\mathbb E\sqrt{N_r^b(j)}
+ \le \tfrac12
+ \sqrt{\mathbb E N_r^b(j)\,
+               \mathbb P(N_r^b(j)>0)}
+ \le C/\sqrt b.
+\]
+Together with \eqref{eq:diff} this shows that the expected
+absolute difference between neighbouring counts of a fixed
+type is \(O(1/\sqrt b)\). Thus the expected maximum over
+the site and its two neighbours is at most
+\(p_r(j)/2+C/\sqrt b\).
+
+The all-even contribution at \(2j\) uses only duplicated
+counts. Before its coefficient \(1/2\) the expectation is
+\(p_r(j)p_s(j)p_v(j)/8\).
+For every other pattern distinguish one odd factor, say
+from \(r\), and sum according to the parent index \(j\)
+of its contributing unit. Each of the \(F_j^r\) units
+goes to exactly one of \(2j-1,2j+1\).
+A second odd factor from \(s\) at the selected site is at
+most
+\[
+                  F_j^s+\max(F_{j-1}^s,F_{j+1}^s).
+\]
+An even factor from \(s\) at a specified adjacent site is
+at most \(\max(D_{j-1}^s,D_j^s,D_{j+1}^s)\).
+These bounds hold whichever direction the distinguished
+unit takes. They depend only on the indicated single roots.
+
+The roots are independent. Up to an additive
+\(O(1/\sqrt b)\) per site, the product bound therefore
+has coefficient \(1/2\) for the distinguished odd factor,
+one for each further odd factor, and \(1/2\) for each even
+factor, multiplying \(p_r(j)p_s(j)p_v(j)\).
+There are two orientations and three positions for the
+minority parity in a mixed pattern. Adding the all-even,
+all-odd and mixed contributions gives the coefficient
+\[
+     \frac12\frac18+\frac12\frac12+
+             \frac6{12}\left(\frac18+\frac14\right)
+       =\frac12.
+\]
+Each distinguished root has \(O(q)\) possible parent sites.
+The sum of the three tent products over \(j\) differs from
+\(q\) times the integral of the three original unit tents
+by \(O(1)\). Indeed their product on the rescaled real line
+has uniformly bounded support length and Lipschitz constant,
+so the error on each mesh interval is \(O(q^{-2})\)
+before multiplication by \(q\).
+The total error per eligible triple is \(O(q/\sqrt b)\).
+Summing over at most \(12T(X,Y)\) triples and adding the
+repeated-root error proves the bound for \(T\).
+Exchange \(X,Y\) and add to obtain \eqref{eq:cubicafter}.
+\end{proof}
+
+\section{A gain from two vacant sites}\label{sec:gain}
+
+We use the projection \(D_+\) for the remainder of the
+lower-bound argument.
+Allow the starting arrays to be random. Write
+\phantomsection\label{nt:J}\(J=\mathbb E I(X,Y)\) and
+\phantomsection\label{nt:V}\(V=\mathbb E U(X,Y)\).
+Their determining history precedes the fresh signs of the
+gap.
+
+\begin{proposition}\label{prop:gain}
+Fix \phantomsection\label{nt:K}\(K\ge1\).
+There are positive constants
+\phantomsection\label{nt:cK}\(c_K\),
+\phantomsection\label{nt:CK}\(C_K\) and
+\phantomsection\label{nt:CKprime}\(C'_K\)
+such that if \(V\le KbJ\), \(b\) is sufficiently large,
+and \(b-d\ge C_K\sqrt b\), a deterministic choice using
+only the prescribed observations satisfies
+\begin{equation}\label{eq:gain}
+ \mathbb E I(x',y')\ge
+ 2^bJ\bigl(2/3+c_K4^{-d}2^{-C'_K\sqrt b}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First use the same alternating rule on the two families,
+even sites to the right and odd sites to the left.
+For mean arrays linearly interpolated on intervals of even
+integer length, the adjacent-product sums over even and
+odd edges agree. In fact
+\[
+ x_jy_{j+1}+x_{j+1}y_j
+ =x_jy_j+x_{j+1}y_{j+1}-\Delta x_j\Delta y_j.
+\]
+In the alternating sum over \(j\), the first two terms
+cancel, and the product of the differences is constant on
+each interpolation interval of even length. Its alternating
+sum vanishes as well.
+
+The mean score of this rule, by the table in
+Section~\ref{sec:upper} and Lemma~\ref{lem:interpolation},
+is exactly
+\begin{equation}\label{eq:baseline}
+ \tfrac23\,2^bJ-
+     \frac{2^{-b}}{12}\,
+       \mathbb E\sum_j\Delta X_j\Delta Y_j .
+\end{equation}
+In particular the error from \((2/3)2^bJ\) has absolute
+value at most \(2^{-b}J/12\). The sign of the error matters
+when few layers can be read.
+
+Set \phantomsection\label{nt:k}\(k=\lceil\sqrt b\rceil\)
+and \phantomsection\label{nt:t}\(t=b-d-k-1\).
+Take \(C_K\) sufficiently large that \(t\ge1\).
+After \(t\) ordinary steps let
+\phantomsection\label{nt:R}\(R\) and
+\phantomsection\label{nt:Sarr}\(S\) be the two count arrays,
+with entries \phantomsection\label{nt:Ri}\(R_i\) and
+\phantomsection\label{nt:Si}\(S_i\).
+Equations \eqref{eq:equal} and \eqref{eq:cubicbefore} give
+\begin{equation}\label{eq:truncstart}
+ \mathbb E\sum_iR_iS_i\ge 2^tJ/8,\qquad
+ \mathbb E U(R,S)\le C_K2^tbJ .
+\end{equation}
+The count at the next site is
+\phantomsection\label{nt:Rnext}\(R_{i+1}\).
+The coefficients in the expansion of \(T\) give
+\[
+            \sum_i R_iS_i(R_i+R_{i+1})\le12U(R,S).
+\]
+Choose a sufficiently large truncation constant
+\phantomsection\label{nt:Dcut}\(D_0\), depending on \(K\),
+and put
+\phantomsection\label{nt:retained}\(\mathcal I=\{i:R_i+R_{i+1}\le D_0b\}\).
+The discarded expected sum in \eqref{eq:truncstart}
+is at most \(12C_K2^tJ/D_0\). Hence
+\begin{equation}\label{eq:retained}
+          \mathbb E\sum_{i\in\mathcal I}R_iS_i
+                   \ge 2^tJ/16 .
+\end{equation}
+
+Take one further ordinary split, giving
+\phantomsection\label{nt:RSprime}\(R'\) and
+\phantomsection\label{nt:Sprime}\(S'\).
+For each \(i\in\mathcal I\) set
+\phantomsection\label{nt:p}\(p=2i+1\).
+The number of first-family squares at \(p,p+1\) is at most
+\(2D_0b\), since they can only descend from \(i,i+1\).
+Take \(k\) more ordinary steps and denote the arrays at
+the deadline by \phantomsection\label{nt:L}\(L\) and
+\phantomsection\label{nt:M}\(M\).
+Set \phantomsection\label{nt:a}\(a=2^kp\) and use the even
+site \phantomsection\label{nt:changej}\(j=2^da\) at the mark.
+If the counts \phantomsection\label{nt:La}\(L_a\) and
+\phantomsection\label{nt:Lanext}\(L_{a+1}\) both vanish,
+direct every potential second-family
+parent at \(j\) to the left. Keep the alternating rule
+at all other parents, including the whole first family.
+
+Condition on the information at the deadline.
+On the event \(L_a=L_{a+1}=0\), the first-family mean
+counts at \(j,j+1\) vanish. The mean at \(j-1\) is
+\(2^{-d}\) times the neighbouring count
+\phantomsection\label{nt:Laprev}\(L_{a-1}\), and the
+second-family mean at \(j\) is
+\phantomsection\label{nt:Ma}\(M_a\). These statements follow
+by linear interpolation. The first direction at \(j-1\) is
+left. Against that direction changing the second direction
+at \(j\) from right to left increases the adjacent score
+from zero to \(1/4\). No other pair involving that second
+site can decrease the score. Outside the vacancy event the
+directions are unchanged. Thus the conditional gain is exactly
+\begin{equation}\label{eq:vacancy}
+       \tfrac14\,2^{-d}L_{a-1}M_a
+                    \mathbf1_{\{L_a=L_{a+1}=0\}}.
+\end{equation}
+The changed sites are distinct and the first directions
+remain fixed. Consequently the gains add.
+
+Given the history up to \(R',S'\), consider just the
+contribution to \(L_{a-1}\) from the
+\phantomsection\label{nt:Rprev}\(R'_{p-1}\) roots at \(p-1\).
+Its mean is \(2^{-k}R'_{p-1}\), and none of these roots
+can reach \(a,a+1\). Only roots at \(p,p+1\) can reach
+either of the latter sites. By \eqref{eq:hit} the probability
+of hitting their union from any one root is at most \(C/k\).
+For a constant \phantomsection\label{nt:CD}\(C_{D_0}>0\)
+depending only on \(D_0\), independence gives the lower bound
+\[
+            (1-C/k)^{2D_0b}\ge 2^{-C_{D_0}b/k}
+\]
+for avoiding both sites, for all sufficiently large \(k\).
+The avoidance event is independent of the designated
+contribution to \(L_{a-1}\) and of the second-family count
+\(M_a\), whose conditional mean is the count
+\phantomsection\label{nt:Sp}\(S'_p\).
+
+The extra ordinary split satisfies
+\[
+ \mathbb E(R'_{p-1}\mid R,S)=R_i,\qquad
+ \mathbb E(S'_p\mid R,S)=\tfrac12(S_i+S_{i+1}).
+\]
+The two counts are conditionally independent. Substituting
+in \eqref{eq:vacancy}, summing and using \eqref{eq:retained}
+gives a gain at least
+\begin{align*}
+ c\,2^{t-d-k-C_{D_0}b/k}J
+ &=c\,2^bJ\,4^{-d}2^{-2k-1-C_{D_0}b/k}\\
+ &\ge c_K2^bJ\,4^{-d}2^{-C'_K\sqrt b}.
+\end{align*}
+Increasing the required constant in \(b-d\ge C_K\sqrt b\)
+makes this lower bound at least twice the absolute error
+in \eqref{eq:baseline}. With
+\phantomsection\label{nt:OK}\(O_K(1)\) denoting a bounded
+term depending on \(K\), it suffices that
+\[
+           2(b-d)\ge 2k+1+C_{D_0}b/k+O_K(1).
+\]
+Absorbing a factor of two in \(c_K\) proves
+\eqref{eq:gain}.
+\end{proof}
+
+\begin{remark}\label{rem:baseline}
+For coincident singleton roots the signed term in
+\eqref{eq:baseline} is \(-1/(6\cdot2^b)\).
+The alternating rule alone therefore falls short of the
+main term for these roots. The readable part of the gap
+in Proposition~\ref{prop:gain} is used to overcome this
+deficit as well as to prescribe the change.
+\end{remark}
+
+\section{Matching descendants in blocks}\label{sec:blocks}
+
+Throughout Sections~\ref{sec:blocks} and~\ref{sec:measure}
+we assume \eqref{eq:read} for the lower-bound construction.
+At each sufficiently late boundary \(n\) we start with a pair
+of distinct active squares of equal \(D_+\)-index selected
+using only \(\mathcal F_n\). We use only signs in their two
+subtrees and repeat the construction independently for each
+pair produced by a matching.
+
+\begin{lemma}\label{lem:propagation}
+There is a fixed \(K\) for which the hypothesis
+\(V\le KbJ\) of Proposition~\ref{prop:gain} propagates
+from one sufficiently late gap to the next within a block.
+It holds at the first gap of a block started from two
+equal-index squares.
+\end{lemma}
+
+\begin{proof}
+For singleton arrays with the same index,
+\(I=4\) and \(U=1\).
+Choose \(K\) sufficiently large, then \(b\) sufficiently
+large, that
+\[
+      (1/2+C/\sqrt b)Kb+C(b+1)\le(2/3)Kb ,
+\]
+where \(C\) is the constant of \eqref{eq:cubicafter}.
+By \eqref{eq:cubicafter} the expected cubic quantity
+after the mark is at most \(2^b(2/3)KbJ\).
+By \eqref{eq:gain} the expected energy is at least
+\(2^b(2/3)J\). The ratio is at most \(Kb\).
+Successive full gap lengths are eventually nondecreasing
+by \eqref{eq:schedule}. The first gap of a block may be
+shortened, which preserves this comparison with the next
+one. This proves the induction.
+\end{proof}
+
+Take the initial depth of a trial to be
+\phantomsection\label{nt:m}\(m=m_i+3\) for a sufficiently
+late mark. Set the first boundary
+\phantomsection\label{nt:nzero}\(n_0=m\).
+Write \phantomsection\label{nt:markv}\(m_v\) for the depth of
+mark \(v\). Given the block boundary
+\phantomsection\label{nt:nj}\(n_j\),
+choose \phantomsection\label{nt:nnext}\(n_{j+1}\) to be the
+first depth of the form \(m_v+2\) which is at least
+\(n_j+\lceil\sqrt{n_j}\rceil\).
+Write \phantomsection\label{nt:ell}\(\ell_j=n_{j+1}-n_j\).
+Then \(\ell_j\asymp\sqrt{n_j}\), since the distance between
+successive marks in this range is \(O_A(g(n_j))\).
+For one block abbreviate its starting depth by \(n\), its
+terminal depth by \phantomsection\label{nt:nprime}\(n'\)
+and its length by \phantomsection\label{nt:ellblock}\(\ell=n'-n\).
+
+The first ordinary gap actually available in a trial is
+shorter by two steps than its full length, and in a later
+block by one step. In \eqref{eq:gain} use the actual
+ordinary length and the original delay. Increasing \(C_3\)
+in \eqref{eq:read} ensures that all these applications
+satisfy the hypothesis of Proposition~\ref{prop:gain}.
+The next full gap has length
+\phantomsection\label{nt:lengthnext}\(b_{i+1}\) and delay
+\phantomsection\label{nt:delaynext}\(d_{i+1}\).
+At the first mark after \(m=m_i+3\) the deadline is
+\[
+ m_{i+1}-d_{i+1}
+   =m+b_{i+1}-d_{i+1}-2.
+\]
+At a later boundary \(n=m_v+2\) the next gap has length
+\phantomsection\label{nt:bnextv}\(b_{v+1}\) and delay
+\phantomsection\label{nt:dnextv}\(d_{v+1}\).
+Its deadline is \(n+b_{v+1}-d_{v+1}-1\).
+By \eqref{eq:read} the two deadlines are at least \(m\)
+and \(n\), respectively, for sufficiently late marks.
+Thus the history specifying each starting pair is available
+by the next deadline.
+
+\begin{proposition}\label{prop:matching}
+At a sufficiently late block boundary \(n\), select two
+distinct active squares of equal \(D_+\)-index using
+\(\mathcal F_n\). Their equal-index descendants can be
+matched at the next boundary with each square in at most
+one pair. Conditional on \(\mathcal F_n\), the expected
+number of pairs is at least
+\phantomsection\label{nt:mu}\(\mu_n\), where
+\begin{equation}\label{eq:mu}
+ \mu_n=2^{\ell-(1+\beta_0)(f(n')-f(n))
+                        +2(w_2(n')-w_2(n))}.
+\end{equation}
+The constants \(C_2,c_2\) in \eqref{eq:w2} can be chosen
+uniformly in the starting index. Eventually
+\(\mu_n\ge2^{\ell/2}\).
+\end{proposition}
+
+\begin{proof}
+Run the rule of Proposition~\ref{prop:gain} at each mark
+of the block, using Lemma~\ref{lem:propagation}.
+Let \phantomsection\label{nt:Jend}\(J_{\rm end}\) denote
+the expected energy at \(n'\).
+The final split is ordinary. By \eqref{eq:equal},
+the expected equal-site sum at \(n'\) is at least
+\(J_{\rm end}/8\). By \eqref{eq:cubicbefore}, applied to
+that last split, and the propagating cubic bound, the
+expected \(U\) there is at most \(C_Ag(n)J_{\rm end}\).
+Call the terminal counts \(x,y\).
+
+At each index match the first \(\min(x_j,y_j)\) squares
+by lexicographic order of their dyadic addresses. For
+nonnegative integers \(x_j,y_j\),
+\[
+ (x_jy_j)^2\le
+ \min(x_j,y_j)\,x_jy_j(x_j+y_j).
+\]
+Cauchy--Schwarz on probability and indices, followed by
+the equal-site coefficients of \eqref{eq:U}, gives
+\begin{align}
+ \mathbb E\sum_j\min(x_j,y_j)
+ &\ge\frac{(\mathbb E\sum_jx_jy_j)^2}
+            {\mathbb E\sum_jx_jy_j(x_j+y_j)}
+ \ge c_A J_{\rm end}/g(n).
+ \label{eq:match}
+\end{align}
+
+For a marked step with preceding ordinary length \(b\),
+the main factor in \eqref{eq:gain} is
+\(2^{b-\beta_0}\). With ordinary steps counted separately,
+the total main exponent is
+\(\ell-(1+\beta_0)(f(n')-f(n))\).
+Since \(\log_2(1+v)\ge cv\) for \(0\le v\le1\),
+the additional logarithmic gain is bounded below by
+\[
+       c\sum_{n\le m_i<n'}4^{-d_i}2^{-C_2\sqrt{b_i}}
+\]
+once \(C_2\) is sufficiently large.
+Using a full gap length in this last expression only
+decreases the lower bound for the shortened first gap.
+There are \(\asymp_A\ell/g(n)\) marks in a block and
+\(b_i=Ag(n)+O_A(1)\) throughout it. Thus the sum is at
+least
+\[
+       c_A\frac{\sqrt n}{g(n)}\,2^{-C_Ag(n)}
+                   = n^{1/2-o(1)} .
+\]
+It absorbs the \(O_A(1+\log_2 g(n))\) cost of
+\eqref{eq:match}. Choose \(c_2\) sufficiently small that
+\(2(w_2(n')-w_2(n))\) is covered by the remaining gain.
+The number of marks is \(o(\ell)\), so
+\(\mu_n\ge2^{\ell/2}\) eventually.
+\end{proof}
+
+The matching is part of the construction of the direction
+tables for subsequent blocks. Every pair receives its own
+copy of the rule on its two subtrees. At the deadline the
+directions are prescribed on all potential descendant
+parents in those subtrees. A parent whose history is
+irrelevant to the construction is directed left.
+No information about activity during the hidden part of
+the gap is needed.
+
+\section{A measure on matched paths}\label{sec:measure}
+
+\begin{proposition}\label{prop:measure}
+At a sufficiently late trial depth \(m=m_i+3\), select two
+active squares using \(\mathcal F_m\). Suppose they have equal
+\(D_+\)-indices and positively separated horizontal intervals.
+Conditional on \(\mathcal F_m\), the deterministic construction
+of Section~\ref{sec:blocks} gives, with probability at least
+\(2^{-C\sqrt m}\), a subset of the first square in \(P_+\)
+of infinite \(H_{w_2}\)-measure.
+\end{proposition}
+
+\begin{proof}
+We first introduce independent thinning for the analysis.
+Given a parent pair at depth \(n_j\), denote the conditional
+mean of its matched offspring by
+\phantomsection\label{nt:lambda}\(\lambda\).
+The prescribed mean after thinning is
+\phantomsection\label{nt:muj}\(\mu_{n_j}\).
+Keep each matched pair for the analysis with probability
+\phantomsection\label{nt:thin}\(\mu_{n_j}/\lambda\), using
+independent auxiliary randomness. Proposition~\ref{prop:matching} makes this a
+probability in \([0,1]\). The directions of the original
+rule and the matching on its full tree are unchanged.
+Different parent pairs have disjoint future subtrees.
+
+Let \phantomsection\label{nt:Z}\(Z_j\) be the number of
+retained pairs at \(n_j\), with
+\phantomsection\label{nt:Zzero}\(Z_0=1\).
+Define the product \phantomsection\label{nt:Bprod}\(B_j\)
+of the successive means, with empty product
+\phantomsection\label{nt:Bzero}\(B_0=1\), by
+\[
+       B_j=\prod_{v<j}\mu_{n_v},\qquad B_0=1 .
+\]
+The variables \phantomsection\label{nt:Wj}\(W_j=Z_j/B_j\)
+form a nonnegative martingale of mean one. Each parent has at most
+\(2^{\ell_j}\) matched children. Conditional independence
+and \(\mathbb E Z_j=B_j\) yield
+\begin{equation}\label{eq:increments}
+       \mathbb E(W_{j+1}-W_j)^2
+          \le\frac{2^{2\ell_j}}{B_j\mu_{n_j}^2}.
+\end{equation}
+Since \(B_j\ge2^{(n_j-m)/2}\) and
+\(\ell_j\le C\sqrt{n_j}\), the sum of these bounds is at
+most \(2^{C'\sqrt m}\). Indeed it is at most a constant
+times
+\[
+  \sum_{v\ge0}2^{C\sqrt{m+v}-v/2}
+       \le 2^{C\sqrt m}\sum_{v\ge0}2^{C\sqrt v-v/2}.
+\]
+Consequently \(W_j\) converges almost surely and in
+\phantomsection\label{nt:Ltwo}\(L^2\) to a variable
+\phantomsection\label{nt:W}\(W\) with
+\begin{equation}\label{eq:survive}
+ \mathbb EW=1,\qquad
+ \mathbb EW^2\le2^{C\sqrt m},\qquad
+ \mathbb P(W>0)\ge2^{-C\sqrt m}.
+\end{equation}
+The last assertion is Cauchy--Schwarz.
+
+For every retained pair at \(n_j\), form the same normalized
+limit in its descendant tree, starting with one pair.
+For a node \phantomsection\label{nt:node}\(v\) at that boundary,
+denote this limit by \phantomsection\label{nt:Wv}\(W(v)\).
+Conditional on the history at \(n_j\), its second
+moment is at most \(2^{C\sqrt{n_j}}\) by the same proof.
+The limits exist simultaneously for the countably many
+nodes. Passing to the limit in the finite offspring sums
+shows that the cylinder mass
+\phantomsection\label{nt:cyl}\(W(v)/B_j\) equals the sum
+of the corresponding masses of its children.
+
+These consistent cylinder masses give a finite measure on
+the infinite matched paths. For example, on each finite
+level give a cylinder the indicated mass and sum over
+disjoint cylinders. Consistency gives a premeasure on the
+algebra of finite unions of cylinders, since a cylinder is
+compact in the finitely branching path space and every
+cover by cylinders has a finite subcover. Its extension
+has total mass \(W\).
+Let \phantomsection\label{nt:rho}\(\rho\) be its image under
+the map taking a path to
+the endpoint of its nested first squares.
+
+The second squares on a path also have a common endpoint.
+The two projected centres agree at each boundary, and the
+projected radii tend to zero, so the two limiting projections
+are equal. The initial horizontal separation ensures that
+the endpoints are distinct. The image of the path space
+is therefore a compact subset of \(P_+\).
+
+Write \phantomsection\label{nt:ball}\(B(x,r)\) for the closed
+Euclidean ball and fix an integer
+\phantomsection\label{nt:u}\(u\) with \(n_j\le u<n_{j+1}\).
+Each first square at \(n_j\) has at most 25 depth-\(n_j\)
+grid squares within distance \(2^{-u}\), including itself.
+The matching uses distinct first squares. Applying
+\(2ab\le a^2+b^2\) to the products of their cylinder
+masses gives
+\begin{align}
+ \mathbb E\int\rho(B(x,2^{-u}))\,d\rho(x)
+ &\le \frac{25}{B_j^2}
+          \mathbb E\sum_{v\text{ at }n_j} W(v)^2
+ \le \frac{25\,2^{C\sqrt{n_j}}}{B_j}.
+ \label{eq:ball}
+\end{align}
+This inequality also covers paths whose endpoints lie on
+grid boundaries, by summing over cylinders before taking
+the image measure.
+
+The definition of \(\mu_n\) gives the telescoping identity
+\begin{equation}\label{eq:B}
+ \log_2 B_j=n_j-m-(1+\beta_0)(f(n_j)-f(m))
+                       +2(w_2(n_j)-w_2(m)).
+\end{equation}
+Divide \eqref{eq:ball} by \(H_{w_2}(2^{-u})\) and use
+the lower bound of \eqref{eq:comparable}. Write
+\phantomsection\label{nt:Om}\(O_m(1)\) for a term bounded
+in terms of the starting depth. The base-two logarithm of
+the resulting upper bound is at most
+\[
+          -w_2(n_j)+O_A(\sqrt{n_j})+O_m(1).
+\]
+Indeed \(u-n_j\le C\sqrt{n_j}\), the increments of \(w_2\)
+are bounded, and \(f(u)\ge f(n_j)\).
+By \eqref{eq:many}, \(w_2(n_j)\ge n_j^{1-o(1)}\).
+Thus the sum of these upper bounds over every intermediate
+integer \(u\) converges.
+
+Tonelli's theorem gives, almost surely,
+\[
+      \frac{\rho(B(x,2^{-u}))}{H_{w_2}(2^{-u})}
+                \longrightarrow0
+             \quad\text{for }\rho\text{-almost every }x .
+\]
+The bounded consecutive gauge ratios from
+Lemma~\ref{lem:spacing} extend the limit to arbitrary radii
+tending to zero.
+
+On \(W>0\), fix \phantomsection\label{nt:eps}\(\epsilon>0\).
+There is a measurable subset of the path image of mass at
+least \(W/2\) and a radius
+\phantomsection\label{nt:rzero}\(r_0>0\) such that
+\(\rho(B(x,r))\le\epsilon H_{w_2}(r)\) for each point of
+this subset and all \(0<r\le r_0\). This follows by taking
+the increasing union of the sets on which the bound holds
+below a fixed dyadic radius. For a cover of this subset
+by sets of diameter at most \(r_0\), choose a point of
+the subset in each member that meets it. The member lies
+in the ball of its diameter about that point. Singletons
+have zero mass by the density limit. Summing gives a total
+gauge cost of at least \(W/(2\epsilon)\).
+Letting \(\epsilon\) decrease to zero proves infinite
+measure.
+
+The thinning only selected a subtree of the matched paths
+of the deterministic rule. Whenever the thinned construction
+has the stated property, the unthinned construction has it
+as well. The lower probability bound in \eqref{eq:survive}
+therefore applies to the original rule.
+\end{proof}
+
+\subsection{Independent trials and the correction scale}
+\label{sec:trials}
+
+\begin{proof}[Proof of \eqref{eq:lower}]
+Label the left and right natural children at every ordinary
+split by the horizontal bits \(0\) and \(1\), respectively.
+Marked splits contribute no bit to this word.
+For each class index \phantomsection\label{nt:class}\(s\ge1\)
+reserve the ordinary horizontal prefix
+\phantomsection\label{nt:prefix}\(1^{s-1}0\).
+These prefixes are pairwise incomparable. Before a class
+begins its construction use fixed left directions in it.
+
+For the \(s\)-th class choose a distinct sufficiently late
+depth \(m=m_i+3\) with \(s\le m/4\), increasing these depths
+with \(s\). At the candidate depth
+\phantomsection\label{nt:candidate}\(m-2\), the number of
+active squares having this prefix is
+\[
+ 2^{m-2-f(m-2)-s}.
+\]
+Indeed, there are \(m-2-f(m-2)\) ordinary splits before
+that depth. The prefix fixes \(s\) of their bits, each
+remaining ordinary split supplies both bits, and each
+marked split supplies one descendant. By \eqref{eq:many},
+\(f(m-2)=o(m)\), so for all sufficiently large \(m\),
+\[
+ m-2-f(m-2)-s\ge 3m/4-2-f(m-2)\ge m/2 .
+\]
+
+The splits at \(m-2,m-1\) are ordinary. For each square
+at \(m-2\) in the class, require the parent and its two
+natural children all to have duplicated \(D_+\)-indices.
+This event has probability \(1/8\). On it, the two
+grandchildren with horizontal words \(00\) and \(11\)
+have equal projected centres. Their horizontal intervals
+are separated by half the horizontal length of their
+grandparent. Start the construction of
+Proposition~\ref{prop:measure} on these two grandchildren.
+
+The selected pairs are determined by
+\phantomsection\label{nt:Ftrial}\(\mathcal F_m\).
+The first deadline after their selection is
+\(m+b_{i+1}-d_{i+1}-2\ge m\), by \eqref{eq:read} for
+sufficiently late marks. The same comparison at every
+subsequent boundary, as in Section~\ref{sec:blocks}, makes
+the matching available before the next decision.
+Each successful trial uses only its two subtrees thereafter.
+All other descendants in the class are directed left.
+The ordinary bits of a potential parent are read from its
+horizontal address by omitting the marked positions.
+Consequently the prescriptions are compatible across
+classes and define one deterministic table even on
+inactive parents.
+
+Conditional on \phantomsection\label{nt:Fcandidate}\(\mathcal F_{m-2}\),
+the starting squares of the class are fixed. Their descendant
+trees are disjoint, so their future signs are independent.
+Use independent auxiliary thinnings in these trees.
+For each square the three required signs have probability
+\(1/8\). Given these signs, Proposition~\ref{prop:measure}
+gives a probability at least \(2^{-C\sqrt m}\) of producing
+a set of infinite measure. Thus the conditional probability
+that all trials of this class fail is at most
+\[
+ \left(1-\frac{2^{-C\sqrt m}}8\right)^{2^{m-2-f(m-2)-s}}
+ \le \exp\left(-\frac{2^{m/2-C\sqrt m}}8\right).
+\]
+The bound also holds after averaging over the starting
+history and discarding the thinnings, since every successful
+thinned tree is contained in the original matched tree.
+Failure of every class implies failure of each fixed class.
+The displayed bound tends to zero along the chosen depths,
+so the probability of failure of every class is zero.
+No independence between classes is needed.
+This proves \eqref{eq:lower}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:scale}]
+This numerical assertion does not require \eqref{eq:read}.
+For marks in \([\sqrt n,n]\) the schedule gives uniformly
+\[
+          b_i=Ag(n)+O_A(1).
+\]
+If \(d_i/b_i\to\theta\), then in the same range
+\(d_i=(A\theta+o(1))g(n)\). The factor
+\(2^{-C_2\sqrt{b_i}}\) changes the base-two logarithm by
+\(o(g(n))\). Thus the summands in both corrections,
+including their fixed positive multipliers, have the form
+\[
+                  2^{-(2A\theta+o(1))g(n)}
+\]
+uniformly in this range. There are \(f(n)-O(\sqrt n)\)
+of them. The earlier \(O(\sqrt n)\) summands are bounded
+and are negligible by \eqref{eq:many}. This proves
+\eqref{eq:scale}, including \(\theta=0\) and \(\theta=1\).
+\end{proof}
+
+\section{Finite controls}\label{sec:controls}
+
+The following finite counts illustrate the distinction
+between choosing a direction unconditionally and changing
+it on an observed vacancy. The proofs above use no numerical
+estimates from these controls.
+
+The first enumeration starts with one root in each family,
+uses the tent means for \(Q=1,2,4\), and takes the initial
+index difference from \(-2\) through \(2\). For each offset
+it enumerates the two direction tables on the nonzero
+sites of the two tents. There are \(2^{2(2Q-1)}\) table
+pairs per offset. Over the three meshes and five offsets
+this gives \(82\,260\) assignments. Here \(Q=1\) is a
+control outside the positive-delay hypothesis.
+An unconditional reversal at zero can decrease the score.
+For \(Q=2\) and coincident roots at zero, the alternating
+score is \(84/16\). Reversing both directions at zero and
+leaving all other directions unchanged gives \(68/16\).
+The largest score is \(88/16\).
+
+In the second enumeration
+\phantomsection\label{nt:rcontrol}\(r\) is the number of visible
+ordinary levels from each of two coincident roots. The
+hidden mesh is \(Q=2\). The alternating phase is even
+left and odd right. At an even site \(j\) the two
+directions are both changed to right if the second
+visible array has zero counts at \(j/2\) and \(j/2-1\).
+The counts of ordered pairs of ordinary histories and
+the comparisons with the unchanged alternating rule are
+\[
+\begin{array}{rrrr}
+\toprule
+r&\text{History pairs}&\text{Strict increases}&
+                 \text{Strict decreases}\\
+\midrule
+0&1&0&0\\
+1&4&1&0\\
+2&64&27&0\\
+3&16\,384&8\,220&0\\
+\midrule
+\text{Total}&16\,453&8\,248&0\\
+\bottomrule
+\end{array}
+\]
+The second enumeration changes both families. The rule
+in Proposition~\ref{prop:gain} changes only the second
+family and uses the vacancy of the first. Its exact
+conditional improvement is \eqref{eq:vacancy}.
+The program \texttt{single\_mark.py} performs the first
+enumeration and \texttt{vacancy\_counts.py} the second.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Readable layers. What is the smallest number of ordinary
+layers of each gap that a rule must see in order to have
+\(\mathcal H^{H_0}(P_+)=\infty\)? Corollary~\ref{cor:read} shows
+that \(C_3\sqrt{b_i}\) suffice. The upper bound of
+Theorem~\ref{thm:main} gives zero measure only in the smaller
+gauge \(H_{w_1}\), so it rules out no number of layers.
+\item Matching corrections. Can the factor
+\(2^{-C_2\sqrt{b_i}}\) in \(w_2\) be removed? It comes from the
+vacancy: up to a constant times \(b_i\) squares lie near a site,
+and two neighbouring sites must be empty after \(k\) further
+layers. This has probability about \(2^{-Cb_i/k}\), while the gain
+carries \(2^{-2k}\), and \(k=\lceil\sqrt{b_i}\rceil\) balances the
+two. Removing the factor seems to need another source of gain.
+\item Signs that stay hidden. Suppose that the signs of the last
+\(d_i\) layers before the \(i\)-th mark are never revealed to
+later decisions. The upper bound still applies, since there are
+fewer rules. The lower bound does not follow, because
+Proposition~\ref{prop:gain} applied at a later mark reads counts
+which depend on those signs. Which measure can such a rule reach?
+\item Both diagonals. Is there one admissible rule for which the
+points of \(P_+\cap P_-\) have infinite measure in \(H_{w_2}\)?
+The rule above is built from the indices of one projection, and a
+direction which helps one projection need not help the other.
+\item Other spacings. For which spacing functions in place of
+\eqref{eq:schedule} do both conclusions hold? The double logarithm
+enters through Lemma~\ref{lem:spacing} and through the number of
+marks in a block in Section~\ref{sec:measure}.
+\end{enumerate}
+
+\section*{Code and data availability}
+
+\sloppy
+The proofs use no numerical input. The program
+\texttt{model\_figure.py} draws Figure~\ref{fig:model},
+\texttt{single\_mark.py} computes Figure~\ref{fig:single} and the
+first enumeration of Section~\ref{sec:controls}, and
+\texttt{vacancy\_counts.py} computes the second. Their outputs are
+\texttt{model\_figure.out}, \texttt{single\_mark.out} and
+\texttt{vacancy\_counts.out}. They are, with the source and PDF of
+this paper, at
+\url{https://github.com/yspennstate/exact-partners-delayed-observation}.
+The Math Brain research atlas at
+\url{https://yspennstate.github.io/math-brain/} is a separate,
+public page of the research program, and the repository at
+\url{https://github.com/yspennstate/math-brain-public} describes
+its method.
+
+\fussy
+\section*{Acknowledgments}
+
+This paper is part of a research program on which AI agents,
+OpenAI Codex and Claude (Anthropic), work. They are connected to
+Math Brain~\cite{MathBrain}, a shared, persistent memory in which
+agents record claims, proofs, failed attempts and methods,
+described in~\cite{MBpaper}, and they work inside the Brain
+framework~\cite{BrainFramework}.
+
+\section*{Funding}
+
+Y. Shmalo was supported by the European Research Council (ERC)
+under the European Union's Horizon Europe research and innovation
+program (grant agreement No.~101041711), by Convex Nexus Capital,
+by the Israel Science Foundation (grant number 4101/25), and by
+Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its
+education credits program (credit 530550103). The use of Claude in
+this work was supported by Anthropic through its AI for Science
+program.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a
+management role at Convex Nexus Capital.
+
+\section*{\normalfont\Large\bfseries Declaration of generative AI use}
+\normalfont\normalsize
+
+This paper is part of a broader research project on AI proving
+mathematical problems. The work of Chang, Shmerkin and
+Suomala~\cite{CSS} and of
+Shmerkin and Suomala~\cite{SS} is earlier work on related random Cantor
+sets.
+Agents running OpenAI Codex (GPT-6.3 Astra), working through Math
+Brain~\cite{MathBrain,MBpaper} on the Brain
+framework~\cite{BrainFramework}, prepared the mathematical
+exposition from the existing arguments, incorporated the signed
+interpolation identity and the one-sided vacancy calculation,
+supplied the independent-trials argument, checked the ordinary
+hitting estimate, the coefficients of the cubic bound, the
+observation deadlines and the passage to Hausdorff measure,
+recorded the counts of the finite enumerations and edited the
+notation table. Agents running Claude Opus 5.6 and Claude
+Sonnet 5.6 (Anthropic) checked the proofs. An agent running Claude
+Sonnet 5.6 wrote the programs and figures, the comparison with
+\cite{Companion} and the list of open problems, and revised the
+introduction and the end matter. The programs reproduce the
+recorded counts. The work
+has not had independent peer review. The author set the research
+direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{CSS}
+A.~Chang, P.~Shmerkin and V.~Suomala,
+\emph{Sharp Favard Length of Random Cantor Sets},
+Geom. Funct. Anal. \textbf{36} (2026), no.~3, 786--830,
+\url{https://doi.org/10.1007/s00039-026-00743-3}.
+Preprint version, arXiv:2512.17753v2,
+\url{https://arxiv.org/abs/2512.17753v2}.
+
+\bibitem{SS}
+P.~Shmerkin and V.~Suomala,
+\emph{The largest slice of fractal percolation},
+Res. Math. Sci. \textbf{12} (2025), no.~4, Paper No.~88,
+\url{https://doi.org/10.1007/s40687-025-00572-0}.
+
+\bibitem{Companion}
+Y.~Shmalo,
+\emph{Optimal exponential rate for exact partners without advance
+information}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25849465}.
+
+\bibitem{MBpaper}
+Y.~Shmalo,
+\emph{Math Brain: Shared, Auditable Memory for Multi-Agent
+Mathematical Research}, revised 26 October 2026.
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem{MathBrain}
+\emph{Math research brain}, public GitHub project repository,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{BrainFramework}
+\emph{Brain Framework}, public project repository,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}
+>{\raggedright\arraybackslash}p{0.47\textwidth}
+>{\centering\arraybackslash}p{0.11\textwidth}
+>{\centering\arraybackslash}p{0.12\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$E$ & Limit set of retained squares &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}} \\
+$x_1$ & First coordinate & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:xone]{p.~\pageref*{nt:xone}}} \\
+$x_2$ & Second coordinate & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:xtwo]{p.~\pageref*{nt:xtwo}}} \\
+$D_\pm$ & Diagonal maps $x_1\pm x_2$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}} \\
+$P_\pm$ & Points with a distinct partner in the same diagonal fibre &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:Ppm]{p.~\pageref*{nt:Ppm}}} \\
+$P$ & Union of the two partner sets &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}} \\
+$n$ & Depth, counting a split at its parent &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:n]{p.~\pageref*{nt:n}}} \\
+$i$ & Index of a marked split & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:i]{p.~\pageref*{nt:i}}} \\
+$m_i$ & Depth of the $i$-th mark &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:mi]{p.~\pageref*{nt:mi}}} \\
+$m_{i+1}$ & Depth of the next mark & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:mnext]{p.~\pageref*{nt:mnext}}} \\
+$A$ & Fixed schedule parameter, at least one &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}} \\
+$g(n)$ & Schedule function $\log_2\log_2(n+16)$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}} \\
+$b_i$ & Ordinary gap $m_i-m_{i-1}-1$ for $i\ge2$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}} \\
+$f(n)$ & Number of marks strictly before depth $n$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}} \\
+$d_i$ & Number of hidden ordinary layers at mark $i$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:d]{p.~\pageref*{nt:d}}} \\
+$m_i-d_i$ & Decision deadline & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:deadline]{p.~\pageref*{nt:deadline}}} \\
+$b_i-d_i$ & Readable ordinary layers & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:visible]{p.~\pageref*{nt:visible}}} \\
+$\beta_0$ & Critical exponent $\log_2(3/2)$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}} \\
+$\beta$ & Exponent in the gauges compared with in the introduction &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:betagen]{p.~\pageref*{nt:betagen}}} \\
+$w$ & Nonnegative nondecreasing correction &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:w]{p.~\pageref*{nt:w}}} \\
+$H_w$ & Gauge from the dyadic supremum and linear interpolation &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}} \\
+$H$ & General Hausdorff gauge & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:gauge]{p.~\pageref*{nt:gauge}}} \\
+$F$ & Member of a cover & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:cover]{p.~\pageref*{nt:cover}}} \\
+$\operatorname{diam}$ & Euclidean diameter & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:diam]{p.~\pageref*{nt:diam}}} \\
+$\mathcal H$ & Hausdorff measure operator & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:Hausdorff]{p.~\pageref*{nt:Hausdorff}}} \\
+$\mathcal H^H$ & Hausdorff measure with diameter cost $H$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:haus]{p.~\pageref*{nt:haus}}} \\
+$C_1$ & Positive multiplier for the upper correction &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:C1]{p.~\pageref*{nt:C1}}} \\
+$c_2$ & Positive multiplier for the lower correction &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:c2]{p.~\pageref*{nt:c2}}} \\
+$C_2$ & Constant in the square-root exponent &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:C2]{p.~\pageref*{nt:C2}}} \\
+$C_3$ & Constant in the readable-layer hypothesis &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:C3]{p.~\pageref*{nt:C3}}} \\
+$w_1$ & Correction for the zero-measure bound &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:w1]{p.~\pageref*{nt:w1}}} \\
+$w_2$ & Correction for the infinite-measure bound &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:w2]{p.~\pageref*{nt:w2}}} \\
+$H_{w_1}$ & Gauge for the zero-measure assertion & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:Hwone]{p.~\pageref*{nt:Hwone}}} \\
+$H_{w_2}$ & Gauge for the infinite-measure assertion & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:Hwtwo]{p.~\pageref*{nt:Hwtwo}}} \\
+$\theta$ & Limit of the hidden fraction $d_i/b_i$ &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}} \\
+$H_0$ & Gauge with zero correction &
+\mbox{\S\ref{sec:intro}} &
+\mbox{\hyperref[nt:H0]{p.~\pageref*{nt:H0}}} \\
+$\mathcal F_n$ & Signs at depths below $n$ and the independent seed &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}} \\
+$\mathcal F_{m_i-d_i}$ & Information available at the deadline & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Fdeadline]{p.~\pageref*{nt:Fdeadline}}} \\
+$z$ & Centre of a dyadic square & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:centre]{p.~\pageref*{nt:centre}}} \\
+$j$ & Integer projected centre in side-length units &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:j]{p.~\pageref*{nt:j}}} \\
+$X$ & First initial count array &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}} \\
+$Y$ & Second initial count array &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}} \\
+$\mathbb Z$ & Integer site lattice & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:integers]{p.~\pageref*{nt:integers}}} \\
+$X_j$ & First-family count at $j$ & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Xj]{p.~\pageref*{nt:Xj}}} \\
+$Y_j$ & Second-family count at $j$ & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Yj]{p.~\pageref*{nt:Yj}}} \\
+$X_{j+1}$ & First count at the next site & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Xright]{p.~\pageref*{nt:Xright}}} \\
+$Y_{j+1}$ & Second count at the next site & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Yright]{p.~\pageref*{nt:Yright}}} \\
+$\mathbb R$ & Real line & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:realLine]{p.~\pageref*{nt:realLine}}} \\
+$v$ & Real interpolation argument & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:realarg]{p.~\pageref*{nt:realarg}}} \\
+$\bar Y$ & Linear interpolant of $Y$ & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:barY]{p.~\pageref*{nt:barY}}} \\
+$\bar X$ & Linear interpolant of $X$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:bar]{p.~\pageref*{nt:bar}}} \\
+$I$ & Pair energy with weights $1,4,1$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:I]{p.~\pageref*{nt:I}}} \\
+$T$ & Integral of $\bar X^2\bar Y$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}} \\
+$U$ & Symmetrized cubic quantity &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}} \\
+$\Delta$ & Forward difference of an array &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}} \\
+$\Delta X_j$ & First difference $X_{j+1}-X_j$ & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:deltaX]{p.~\pageref*{nt:deltaX}}} \\
+$\Delta Y_j$ & First difference $Y_{j+1}-Y_j$ & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:deltaY]{p.~\pageref*{nt:deltaY}}} \\
+$\mathbf1_r$ & Unit count at site $r$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:unit]{p.~\pageref*{nt:unit}}} \\
+$\mathbf1_{\{G\}}$ & Indicator of event $G$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:indicator]{p.~\pageref*{nt:indicator}}} \\
+$\mathbb P$ & Probability under the independent signs and any auxiliary randomness &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:prob]{p.~\pageref*{nt:prob}}} \\
+$\mathbb E$ & Expectation, conditional on starting histories where specified &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:expect]{p.~\pageref*{nt:expect}}} \\
+$C$ & Variable positive upper constant &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:C]{p.~\pageref*{nt:C}}} \\
+$c$ & Variable positive lower constant &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:c]{p.~\pageref*{nt:c}}} \\
+$C'$ & Additional positive constant & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Cprime]{p.~\pageref*{nt:Cprime}}} \\
+$F$ & Quantity being estimated & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Fbound]{p.~\pageref*{nt:Fbound}}} \\
+$G$ & Nonnegative comparison quantity & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Gbound]{p.~\pageref*{nt:Gbound}}} \\
+$\sim$ & Ratio tending to one & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:sim]{p.~\pageref*{nt:sim}}} \\
+$O(\cdot)$ & Bound up to a constant, with dependence indicated by subscripts &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}} \\
+$\asymp$ & Two-sided comparison by positive constants &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:asymp]{p.~\pageref*{nt:asymp}}} \\
+$o(1)$ & Quantity tending to zero &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:little]{p.~\pageref*{nt:little}}} \\
+$r$ & Initial projected index & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:rootindex]{p.~\pageref*{nt:rootindex}}} \\
+$a$ & Number of ordinary steps & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:steps]{p.~\pageref*{nt:steps}}} \\
+$N_r^a(j)$ & Descendants at $j$ after $a$ ordinary steps from $r$ &
+\mbox{\S\ref{sec:ordinary}} &
+\mbox{\hyperref[nt:Nroot]{p.~\pageref*{nt:Nroot}}} \\
+$q$ & Refinement factor for the ordinary steps &
+\mbox{\S\ref{sec:ordinary}} &
+\mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}} \\
+$p_r(j)$ & Single-root mean tent &
+\mbox{\S\ref{sec:ordinary}} &
+\mbox{\hyperref[nt:tent]{p.~\pageref*{nt:tent}}} \\
+$v_+$ & Positive part of $v$ &
+\mbox{\S\ref{sec:ordinary}} &
+\mbox{\hyperref[nt:positive]{p.~\pageref*{nt:positive}}} \\
+$h_i$ & Backward hitting probabilities &
+\mbox{\S\ref{sec:ordinary}} &
+\mbox{\hyperref[nt:hits]{p.~\pageref*{nt:hits}}} \\
+$h_{2r}$ & Central hitting probability & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:heven]{p.~\pageref*{nt:heven}}} \\
+$h_{2r-1}$ & Left neighbouring probability & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:hleft]{p.~\pageref*{nt:hleft}}} \\
+$h_{2r+1}$ & Right neighbouring probability & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:hright]{p.~\pageref*{nt:hright}}} \\
+$h_{2r}^2$ & Squared central probability & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:hevensq]{p.~\pageref*{nt:hevensq}}} \\
+$s$ & Sum of the backward hitting probabilities &
+\mbox{\S\ref{sec:ordinary}} &
+\mbox{\hyperref[nt:mass]{p.~\pageref*{nt:mass}}} \\
+$s^2$ & Squared hitting mass & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:masssq]{p.~\pageref*{nt:masssq}}} \\
+$x_j$ & First descendant count at $j$ & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:xj]{p.~\pageref*{nt:xj}}} \\
+$y_j$ & Second descendant count at $j$ & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:yj]{p.~\pageref*{nt:yj}}} \\
+$x_{j+1}$ & First descendant count at the next site & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:xnext]{p.~\pageref*{nt:xnext}}} \\
+$y_{j+1}$ & Second descendant count at the next site & \mbox{\S\ref{sec:ordinary}} & \mbox{\hyperref[nt:ynext]{p.~\pageref*{nt:ynext}}} \\
+$S(x,y)$ & Equal-site product sum &
+\mbox{\S\ref{sec:ordinary}} &
+\mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}} \\
+$N(x,y)$ & Adjacent-site product sum &
+\mbox{\S\ref{sec:ordinary}} &
+\mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}} \\
+$b$ & Ordinary steps available before a single mark &
+\mbox{\S\ref{sec:upper}} &
+\mbox{\hyperref[nt:gap]{p.~\pageref*{nt:gap}}} \\
+$d$ & Hidden steps for the single mark &
+\mbox{\S\ref{sec:upper}} &
+\mbox{\hyperref[nt:delay]{p.~\pageref*{nt:delay}}} \\
+$b-d$ & Observed steps before the hidden layers & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:readlength]{p.~\pageref*{nt:readlength}}} \\
+$Q$ & Hidden refinement factor $2^d$ &
+\mbox{\S\ref{sec:upper}} &
+\mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}} \\
+$x$ & First array before the mark & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:xy]{p.~\pageref*{nt:xy}}} \\
+$y$ & Second array before the mark & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:y]{p.~\pageref*{nt:y}}} \\
+$x'$ & First retained array & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:prime]{p.~\pageref*{nt:prime}}} \\
+$y'$ & Second retained array & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:yprime]{p.~\pageref*{nt:yprime}}} \\
+$p$ & First conditional mean tent & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:ptent]{p.~\pageref*{nt:ptent}}} \\
+$z$ & Second conditional mean tent & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:ztent]{p.~\pageref*{nt:ztent}}} \\
+$p_j$ & First tent at $j$ & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:pz]{p.~\pageref*{nt:pz}}} \\
+$z_j$ & Second tent at $j$ & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:zj]{p.~\pageref*{nt:zj}}} \\
+$t_j$ & First direction, right positive & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:tu]{p.~\pageref*{nt:tu}}} \\
+$u_j$ & Second direction, right positive & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:uj]{p.~\pageref*{nt:uj}}} \\
+$p_{j+1}$ & First tent at the next site & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:pright]{p.~\pageref*{nt:pright}}} \\
+$z_{j+1}$ & Second tent at the next site & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:zright]{p.~\pageref*{nt:zright}}} \\
+$t_{j+1}$ & First direction at the next site & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:tright]{p.~\pageref*{nt:tright}}} \\
+$u_{j+1}$ & Second direction at the next site & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:uright]{p.~\pageref*{nt:uright}}} \\
+$a_j$ & First tent times the centred difference of the second &
+\mbox{\S\ref{sec:upper}} &
+\mbox{\hyperref[nt:aedge]{p.~\pageref*{nt:aedge}}} \\
+$e_j$ & Second tent times the centred difference of the first &
+\mbox{\S\ref{sec:upper}} &
+\mbox{\hyperref[nt:eedge]{p.~\pageref*{nt:eedge}}} \\
+$D$ & Nonnegative site and edge penalty &
+\mbox{\S\ref{sec:upper}} &
+\mbox{\hyperref[nt:penalty]{p.~\pageref*{nt:penalty}}} \\
+$c_A$ & Lower constant depending on $A$ & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:cA]{p.~\pageref*{nt:cA}}} \\
+$C_A$ & Upper constant depending on $A$ & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:CA]{p.~\pageref*{nt:CA}}} \\
+$O_A(\cdot)$ & Bound with dependence on $A$ & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:OA]{p.~\pageref*{nt:OA}}} \\
+$\asymp_A$ & Comparison with dependence on $A$ & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:asympA]{p.~\pageref*{nt:asympA}}} \\
+$C_{\rm start}$ & Initial energy bound constant & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:Cstart]{p.~\pageref*{nt:Cstart}}} \\
+$C'_{\rm start}$ & Initial covering bound constant & \mbox{\S\ref{sec:upper}} & \mbox{\hyperref[nt:Cstartprime]{p.~\pageref*{nt:Cstartprime}}} \\
+$I_n$ & Descendant energy at depth $n$ &
+\mbox{\S\ref{sec:upper}} &
+\mbox{\hyperref[nt:In]{p.~\pageref*{nt:In}}} \\
+$p_s$ & Mean count from square $s$ & \mbox{\S\ref{sec:cubic}} & \mbox{\hyperref[nt:pfroms]{p.~\pageref*{nt:pfroms}}} \\
+$p_v$ & Mean count from square $v$ & \mbox{\S\ref{sec:cubic}} & \mbox{\hyperref[nt:pfromv]{p.~\pageref*{nt:pfromv}}} \\
+$N_r^b$ & Count array from $r$ after $b$ ordinary steps & \mbox{\S\ref{sec:cubic}} & \mbox{\hyperref[nt:countfromr]{p.~\pageref*{nt:countfromr}}} \\
+$D_j^r$ & Parents from root $r$ with duplicated child indices &
+\mbox{\S\ref{sec:cubic}} &
+\mbox{\hyperref[nt:dup]{p.~\pageref*{nt:dup}}} \\
+$F_j^r$ & Parents from root $r$ with separated child indices &
+\mbox{\S\ref{sec:cubic}} &
+\mbox{\hyperref[nt:sep]{p.~\pageref*{nt:sep}}} \\
+$J$ & Expected starting pair energy &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}} \\
+$V$ & Expected starting cubic quantity &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}} \\
+$K$ & Fixed constant in $V\le KbJ$ &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}} \\
+$c_K$ & Gain multiplier & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:cK]{p.~\pageref*{nt:cK}}} \\
+$C_K$ & Readable-layer threshold constant & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:CK]{p.~\pageref*{nt:CK}}} \\
+$C'_K$ & Exponent in the gain estimate & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:CKprime]{p.~\pageref*{nt:CKprime}}} \\
+$k$ & Final $\lceil\sqrt b\rceil$ visible steps after the extra split &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:k]{p.~\pageref*{nt:k}}} \\
+$t$ & Initial visible length $b-d-k-1$ &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:t]{p.~\pageref*{nt:t}}} \\
+$R$ & First count array after $t$ steps &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}} \\
+$S$ & Second count array after $t$ steps &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:Sarr]{p.~\pageref*{nt:Sarr}}} \\
+$R_i$ & First count at site $i$ after $t$ steps & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:Ri]{p.~\pageref*{nt:Ri}}} \\
+$S_i$ & Second count at site $i$ after $t$ steps & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:Si]{p.~\pageref*{nt:Si}}} \\
+$R_{i+1}$ & First count at the next site & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:Rnext]{p.~\pageref*{nt:Rnext}}} \\
+$D_0$ & Truncation constant depending on $K$ &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:Dcut]{p.~\pageref*{nt:Dcut}}} \\
+$\mathcal I$ & Sites retained by the truncation &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:retained]{p.~\pageref*{nt:retained}}} \\
+$R'$ & First array after the extra split & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:RSprime]{p.~\pageref*{nt:RSprime}}} \\
+$S'$ & Second array after the extra split & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:Sprime]{p.~\pageref*{nt:Sprime}}} \\
+$p$ & Odd parent index $2i+1$ in the gain construction &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}} \\
+$L$ & First count array at the deadline &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}} \\
+$M$ & Second count array at the deadline &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}} \\
+$a$ & Deadline index $2^kp$ used for the vacancy &
+\mbox{\S\ref{sec:gain}} &
+\mbox{\hyperref[nt:a]{p.~\pageref*{nt:a}}} \\
+$j=2^da$ & Marked site considered for reversal & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:changej]{p.~\pageref*{nt:changej}}} \\
+$L_a$ & First vacancy count & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:La]{p.~\pageref*{nt:La}}} \\
+$L_{a+1}$ & Second vacancy count & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:Lanext]{p.~\pageref*{nt:Lanext}}} \\
+$L_{a-1}$ & First count left of the vacancy & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:Laprev]{p.~\pageref*{nt:Laprev}}} \\
+$M_a$ & Second-family count at $a$ & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:Ma]{p.~\pageref*{nt:Ma}}} \\
+$R'_{p-1}$ & Roots contributing from the left & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:Rprev]{p.~\pageref*{nt:Rprev}}} \\
+$S'_p$ & Conditional mean of $M_a$ & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:Sp]{p.~\pageref*{nt:Sp}}} \\
+$C_{D_0}$ & Constant in the avoidance bound & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:CD]{p.~\pageref*{nt:CD}}} \\
+$O_K(1)$ & Term bounded in terms of $K$ & \mbox{\S\ref{sec:gain}} & \mbox{\hyperref[nt:OK]{p.~\pageref*{nt:OK}}} \\
+$m$ & Initial depth $m_i+3$ of a trial &
+\mbox{\S\ref{sec:blocks}} &
+\mbox{\hyperref[nt:m]{p.~\pageref*{nt:m}}} \\
+$n_0$ & First block boundary $m$ & \mbox{\S\ref{sec:blocks}} & \mbox{\hyperref[nt:nzero]{p.~\pageref*{nt:nzero}}} \\
+$n_{j+1}$ & Next admissible block boundary & \mbox{\S\ref{sec:blocks}} & \mbox{\hyperref[nt:nnext]{p.~\pageref*{nt:nnext}}} \\
+$n_j$ & Successive block boundaries, starting at $m$ &
+\mbox{\S\ref{sec:blocks}} &
+\mbox{\hyperref[nt:nj]{p.~\pageref*{nt:nj}}} \\
+$\ell_j$ & Length of block $j$ &
+\mbox{\S\ref{sec:blocks}} &
+\mbox{\hyperref[nt:ell]{p.~\pageref*{nt:ell}}} \\
+$n'$ & Terminal depth of one block & \mbox{\S\ref{sec:blocks}} & \mbox{\hyperref[nt:nprime]{p.~\pageref*{nt:nprime}}} \\
+$\ell$ & Length $n'-n$ of one block & \mbox{\S\ref{sec:blocks}} & \mbox{\hyperref[nt:ellblock]{p.~\pageref*{nt:ellblock}}} \\
+$m_v$ & Depth of mark number $v$ & \mbox{\S\ref{sec:blocks}} & \mbox{\hyperref[nt:markv]{p.~\pageref*{nt:markv}}} \\
+$b_{i+1}$ & Full gap following the trial's initial mark & \mbox{\S\ref{sec:blocks}} & \mbox{\hyperref[nt:lengthnext]{p.~\pageref*{nt:lengthnext}}} \\
+$d_{i+1}$ & Delay at the first mark of a trial & \mbox{\S\ref{sec:blocks}} & \mbox{\hyperref[nt:delaynext]{p.~\pageref*{nt:delaynext}}} \\
+$b_{v+1}$ & Full gap following mark $v$ & \mbox{\S\ref{sec:blocks}} & \mbox{\hyperref[nt:bnextv]{p.~\pageref*{nt:bnextv}}} \\
+$d_{v+1}$ & Delay following a later boundary & \mbox{\S\ref{sec:blocks}} & \mbox{\hyperref[nt:dnextv]{p.~\pageref*{nt:dnextv}}} \\
+$\mu_n$ & Lower bound for the mean number of matched children &
+\mbox{\S\ref{sec:blocks}} &
+\mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}} \\
+$J_{\rm end}$ & Expected pair energy at the terminal boundary &
+\mbox{\S\ref{sec:blocks}} &
+\mbox{\hyperref[nt:Jend]{p.~\pageref*{nt:Jend}}} \\
+$\lambda$ & Conditional offspring mean before thinning &
+\mbox{\S\ref{sec:measure}} &
+\mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}} \\
+$\mu_{n_j}$ & Thinned offspring mean at $n_j$ & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:muj]{p.~\pageref*{nt:muj}}} \\
+$\mu_{n_j}/\lambda$ & Retention probability for thinning & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:thin]{p.~\pageref*{nt:thin}}} \\
+$Z_0$ & Initial population of one pair & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:Zzero]{p.~\pageref*{nt:Zzero}}} \\
+$Z_j$ & Thinned population at boundary $n_j$ &
+\mbox{\S\ref{sec:measure}} &
+\mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}} \\
+$B_0$ & Empty product, equal to one & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:Bzero]{p.~\pageref*{nt:Bzero}}} \\
+$B_j$ & Product of thinned offspring means before boundary $j$ &
+\mbox{\S\ref{sec:measure}} &
+\mbox{\hyperref[nt:Bprod]{p.~\pageref*{nt:Bprod}}} \\
+$W_j$ & Normalized population $Z_j/B_j$ &
+\mbox{\S\ref{sec:measure}} &
+\mbox{\hyperref[nt:Wj]{p.~\pageref*{nt:Wj}}} \\
+$W$ & Martingale limit and total mass &
+\mbox{\S\ref{sec:measure}} &
+\mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}} \\
+$L^2$ & Space of square-integrable variables & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:Ltwo]{p.~\pageref*{nt:Ltwo}}} \\
+$v$ & Node of the retained tree & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:node]{p.~\pageref*{nt:node}}} \\
+$W(v)$ & Normalized descendant limit of a matched node &
+\mbox{\S\ref{sec:measure}} &
+\mbox{\hyperref[nt:Wv]{p.~\pageref*{nt:Wv}}} \\
+$W(v)/B_j$ & Cylinder mass of node $v$ at $n_j$ & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:cyl]{p.~\pageref*{nt:cyl}}} \\
+$\rho$ & Measure on first endpoints of matched paths &
+\mbox{\S\ref{sec:measure}} &
+\mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}} \\
+$B(x,r)$ & Closed Euclidean ball of radius $r$ &
+\mbox{\S\ref{sec:measure}} &
+\mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}} \\
+$u$ & Integer depth between two block boundaries &
+\mbox{\S\ref{sec:measure}} &
+\mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}} \\
+$\epsilon$ & Positive density bound & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:eps]{p.~\pageref*{nt:eps}}} \\
+$r_0$ & Radius up to which the bound holds & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:rzero]{p.~\pageref*{nt:rzero}}} \\
+$O_m(1)$ & Term bounded in terms of the trial depth & \mbox{\S\ref{sec:measure}} & \mbox{\hyperref[nt:Om]{p.~\pageref*{nt:Om}}} \\
+$s$ & Trial class index & \mbox{\S\ref{sec:trials}} & \mbox{\hyperref[nt:class]{p.~\pageref*{nt:class}}} \\
+$1^{s-1}0$ & Ordinary horizontal prefix of trial class $s$ &
+\mbox{\S\ref{sec:trials}} &
+\mbox{\hyperref[nt:prefix]{p.~\pageref*{nt:prefix}}} \\
+$m-2$ & Depth of the candidate grandparents & \mbox{\S\ref{sec:trials}} & \mbox{\hyperref[nt:candidate]{p.~\pageref*{nt:candidate}}} \\
+$\mathcal F_{m-2}$ & History fixing the candidate squares & \mbox{\S\ref{sec:trials}} & \mbox{\hyperref[nt:Fcandidate]{p.~\pageref*{nt:Fcandidate}}} \\
+$\mathcal F_m$ & History fixing the selected trial pairs & \mbox{\S\ref{sec:trials}} & \mbox{\hyperref[nt:Ftrial]{p.~\pageref*{nt:Ftrial}}} \\
+$r$ & Visible depth in the history enumeration &
+\mbox{\S\ref{sec:controls}} &
+\mbox{\hyperref[nt:rcontrol]{p.~\pageref*{nt:rcontrol}}} \\
+\end{longtable}
+
+\end{document}

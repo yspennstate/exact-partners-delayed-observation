@@ -1,0 +1,24 @@
+tables enumerated for Q = 1, 2, 4 and offsets -2..2: 82260
+Q=2, coincident roots, in sixteenths: alternating 84 reversed at zero 68 maximum 88
+d  offset  (max/(Q I) - 2/3) 4^d   (alternating/(Q I) - 2/3) 4^d
+1 0 1/12 -1/24
+2 0 1/48 -1/24
+3 0 -1/96 -1/24
+4 0 -5/192 -1/24
+5 0 -13/384 -1/24
+6 0 -29/768 -1/24
+7 0 -61/1536 -1/24
+8 0 -125/3072 -1/24
+9 0 -253/6144 -1/24
+10 0 -509/12288 -1/24
+1 1 13/12 1/12
+2 1 7/12 1/12
+3 1 1/3 1/12
+4 1 1/3 1/12
+5 1 1/3 1/12
+6 1 1/3 1/12
+7 1 1/3 1/12
+8 1 1/3 1/12
+9 1 1/3 1/12
+10 1 1/3 1/12
+constant table, coincident squares, d = 10 : score/(Q I) = 0.5000001192092896

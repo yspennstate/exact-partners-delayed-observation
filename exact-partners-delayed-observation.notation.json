@@ -1,0 +1,1021 @@
+{
+  "labels": {
+    "nt:A": [
+      "1",
+      "2",
+      "section*.10"
+    ],
+    "nt:Bprod": [
+      "8",
+      "14",
+      "section*.172"
+    ],
+    "nt:Bzero": [
+      "8",
+      "14",
+      "section*.173"
+    ],
+    "nt:C": [
+      "2",
+      "4",
+      "section*.62"
+    ],
+    "nt:C1": [
+      "1.1",
+      "2",
+      "section*.26"
+    ],
+    "nt:C2": [
+      "1.1",
+      "2",
+      "section*.28"
+    ],
+    "nt:C3": [
+      "1.1",
+      "2",
+      "section*.29"
+    ],
+    "nt:CA": [
+      "4",
+      "8",
+      "section*.112"
+    ],
+    "nt:CD": [
+      "6",
+      "11",
+      "section*.150"
+    ],
+    "nt:CK": [
+      "6.1",
+      "10",
+      "section*.127"
+    ],
+    "nt:CKprime": [
+      "6.1",
+      "10",
+      "section*.128"
+    ],
+    "nt:Cprime": [
+      "2",
+      "4",
+      "section*.63"
+    ],
+    "nt:Cstart": [
+      "4",
+      "9",
+      "section*.116"
+    ],
+    "nt:Cstartprime": [
+      "4",
+      "9",
+      "section*.117"
+    ],
+    "nt:D": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "nt:Dcut": [
+      "6",
+      "11",
+      "section*.136"
+    ],
+    "nt:E": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:F": [
+      "2",
+      "3",
+      "section*.37"
+    ],
+    "nt:Fbound": [
+      "2",
+      "4",
+      "section*.65"
+    ],
+    "nt:Fcandidate": [
+      "8.1",
+      "16",
+      "section*.190"
+    ],
+    "nt:Fdeadline": [
+      "2",
+      "3",
+      "section*.38"
+    ],
+    "nt:Ftrial": [
+      "8.1",
+      "15",
+      "section*.189"
+    ],
+    "nt:Gbound": [
+      "2",
+      "4",
+      "section*.66"
+    ],
+    "nt:H": [
+      "1",
+      "2",
+      "section*.20"
+    ],
+    "nt:H0": [
+      "1",
+      "2",
+      "section*.35"
+    ],
+    "nt:Hausdorff": [
+      "1",
+      "2",
+      "section*.21"
+    ],
+    "nt:Hwone": [
+      "1.1",
+      "2",
+      "section*.32"
+    ],
+    "nt:Hwtwo": [
+      "1.1",
+      "2",
+      "section*.33"
+    ],
+    "nt:I": [
+      "2",
+      "3",
+      "section*.52"
+    ],
+    "nt:In": [
+      "4",
+      "9",
+      "section*.115"
+    ],
+    "nt:J": [
+      "6",
+      "10",
+      "section*.123"
+    ],
+    "nt:Jend": [
+      "7",
+      "13",
+      "section*.166"
+    ],
+    "nt:K": [
+      "6.1",
+      "10",
+      "section*.125"
+    ],
+    "nt:L": [
+      "6",
+      "11",
+      "section*.141"
+    ],
+    "nt:La": [
+      "6",
+      "11",
+      "section*.145"
+    ],
+    "nt:Lanext": [
+      "6",
+      "11",
+      "section*.146"
+    ],
+    "nt:Laprev": [
+      "6",
+      "11",
+      "section*.147"
+    ],
+    "nt:Ltwo": [
+      "8",
+      "14",
+      "section*.175"
+    ],
+    "nt:M": [
+      "6",
+      "11",
+      "section*.142"
+    ],
+    "nt:Ma": [
+      "6",
+      "11",
+      "section*.148"
+    ],
+    "nt:N": [
+      "3",
+      "5",
+      "section*.89"
+    ],
+    "nt:Nroot": [
+      "3",
+      "4",
+      "section*.73"
+    ],
+    "nt:O": [
+      "2",
+      "4",
+      "section*.67"
+    ],
+    "nt:OA": [
+      "4",
+      "8",
+      "section*.113"
+    ],
+    "nt:OK": [
+      "6",
+      "12",
+      "section*.152"
+    ],
+    "nt:Om": [
+      "8",
+      "15",
+      "section*.183"
+    ],
+    "nt:P": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "nt:Ppm": [
+      "1",
+      "1",
+      "section*.5"
+    ],
+    "nt:Q": [
+      "4",
+      "6",
+      "section*.93"
+    ],
+    "nt:R": [
+      "6",
+      "11",
+      "section*.131"
+    ],
+    "nt:RSprime": [
+      "6",
+      "11",
+      "section*.138"
+    ],
+    "nt:Ri": [
+      "6",
+      "11",
+      "section*.133"
+    ],
+    "nt:Rnext": [
+      "6",
+      "11",
+      "section*.135"
+    ],
+    "nt:Rprev": [
+      "6",
+      "11",
+      "section*.149"
+    ],
+    "nt:S": [
+      "3",
+      "5",
+      "section*.88"
+    ],
+    "nt:Sarr": [
+      "6",
+      "11",
+      "section*.132"
+    ],
+    "nt:Si": [
+      "6",
+      "11",
+      "section*.134"
+    ],
+    "nt:Sp": [
+      "6",
+      "11",
+      "section*.151"
+    ],
+    "nt:Sprime": [
+      "6",
+      "11",
+      "section*.139"
+    ],
+    "nt:T": [
+      "2",
+      "3",
+      "section*.53"
+    ],
+    "nt:U": [
+      "2",
+      "3",
+      "section*.54"
+    ],
+    "nt:V": [
+      "6",
+      "10",
+      "section*.124"
+    ],
+    "nt:W": [
+      "8",
+      "14",
+      "section*.176"
+    ],
+    "nt:Wj": [
+      "8",
+      "14",
+      "section*.174"
+    ],
+    "nt:Wv": [
+      "8",
+      "14",
+      "section*.178"
+    ],
+    "nt:X": [
+      "2",
+      "3",
+      "section*.41"
+    ],
+    "nt:Xj": [
+      "2",
+      "3",
+      "section*.44"
+    ],
+    "nt:Xright": [
+      "2",
+      "3",
+      "section*.50"
+    ],
+    "nt:Y": [
+      "2",
+      "3",
+      "section*.42"
+    ],
+    "nt:Yj": [
+      "2",
+      "3",
+      "section*.45"
+    ],
+    "nt:Yright": [
+      "2",
+      "3",
+      "section*.51"
+    ],
+    "nt:Z": [
+      "8",
+      "14",
+      "section*.170"
+    ],
+    "nt:Zzero": [
+      "8",
+      "14",
+      "section*.171"
+    ],
+    "nt:a": [
+      "6",
+      "11",
+      "section*.143"
+    ],
+    "nt:aedge": [
+      "4",
+      "7",
+      "section*.108"
+    ],
+    "nt:asymp": [
+      "2",
+      "4",
+      "section*.68"
+    ],
+    "nt:asympA": [
+      "4",
+      "8",
+      "section*.114"
+    ],
+    "nt:b": [
+      "1",
+      "2",
+      "section*.13"
+    ],
+    "nt:ball": [
+      "8",
+      "14",
+      "section*.181"
+    ],
+    "nt:bar": [
+      "2",
+      "3",
+      "section*.47"
+    ],
+    "nt:barY": [
+      "2",
+      "3",
+      "section*.48"
+    ],
+    "nt:beta": [
+      "1",
+      "2",
+      "section*.18"
+    ],
+    "nt:betagen": [
+      "1",
+      "3",
+      "section*.36"
+    ],
+    "nt:bnextv": [
+      "7",
+      "12",
+      "section*.163"
+    ],
+    "nt:c": [
+      "2",
+      "4",
+      "section*.64"
+    ],
+    "nt:c2": [
+      "1.1",
+      "2",
+      "section*.27"
+    ],
+    "nt:cA": [
+      "4",
+      "8",
+      "section*.111"
+    ],
+    "nt:cK": [
+      "6.1",
+      "10",
+      "section*.126"
+    ],
+    "nt:candidate": [
+      "8.1",
+      "15",
+      "section*.188"
+    ],
+    "nt:centre": [
+      "2",
+      "3",
+      "section*.39"
+    ],
+    "nt:changej": [
+      "6",
+      "11",
+      "section*.144"
+    ],
+    "nt:class": [
+      "8.1",
+      "15",
+      "section*.186"
+    ],
+    "nt:countfromr": [
+      "5",
+      "10",
+      "section*.120"
+    ],
+    "nt:cover": [
+      "1",
+      "2",
+      "section*.24"
+    ],
+    "nt:cyl": [
+      "8",
+      "14",
+      "section*.179"
+    ],
+    "nt:d": [
+      "1",
+      "2",
+      "section*.15"
+    ],
+    "nt:deadline": [
+      "1",
+      "2",
+      "section*.16"
+    ],
+    "nt:delay": [
+      "4",
+      "6",
+      "section*.91"
+    ],
+    "nt:delaynext": [
+      "7",
+      "12",
+      "section*.162"
+    ],
+    "nt:delta": [
+      "2",
+      "4",
+      "section*.55"
+    ],
+    "nt:deltaX": [
+      "2",
+      "4",
+      "section*.56"
+    ],
+    "nt:deltaY": [
+      "2",
+      "4",
+      "section*.57"
+    ],
+    "nt:diam": [
+      "1",
+      "2",
+      "section*.25"
+    ],
+    "nt:dnextv": [
+      "7",
+      "12",
+      "section*.164"
+    ],
+    "nt:dup": [
+      "5",
+      "10",
+      "section*.121"
+    ],
+    "nt:eedge": [
+      "4",
+      "7",
+      "section*.109"
+    ],
+    "nt:ell": [
+      "7",
+      "12",
+      "section*.158"
+    ],
+    "nt:ellblock": [
+      "7",
+      "12",
+      "section*.160"
+    ],
+    "nt:eps": [
+      "8",
+      "15",
+      "section*.184"
+    ],
+    "nt:expect": [
+      "2",
+      "4",
+      "section*.61"
+    ],
+    "nt:f": [
+      "1",
+      "2",
+      "section*.14"
+    ],
+    "nt:g": [
+      "1",
+      "2",
+      "section*.12"
+    ],
+    "nt:gap": [
+      "4",
+      "6",
+      "section*.90"
+    ],
+    "nt:gauge": [
+      "1",
+      "2",
+      "section*.22"
+    ],
+    "nt:haus": [
+      "1",
+      "2",
+      "section*.23"
+    ],
+    "nt:heven": [
+      "3",
+      "5",
+      "section*.78"
+    ],
+    "nt:hevensq": [
+      "3",
+      "5",
+      "section*.82"
+    ],
+    "nt:hits": [
+      "3",
+      "5",
+      "section*.77"
+    ],
+    "nt:hleft": [
+      "3",
+      "5",
+      "section*.79"
+    ],
+    "nt:hright": [
+      "3",
+      "5",
+      "section*.80"
+    ],
+    "nt:i": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "nt:indicator": [
+      "2",
+      "4",
+      "section*.59"
+    ],
+    "nt:integers": [
+      "2",
+      "3",
+      "section*.43"
+    ],
+    "nt:j": [
+      "2",
+      "3",
+      "section*.40"
+    ],
+    "nt:k": [
+      "6",
+      "11",
+      "section*.129"
+    ],
+    "nt:lambda": [
+      "8",
+      "13",
+      "section*.167"
+    ],
+    "nt:lengthnext": [
+      "7",
+      "12",
+      "section*.161"
+    ],
+    "nt:little": [
+      "2",
+      "4",
+      "section*.69"
+    ],
+    "nt:m": [
+      "7",
+      "12",
+      "section*.153"
+    ],
+    "nt:markv": [
+      "7",
+      "12",
+      "section*.155"
+    ],
+    "nt:mass": [
+      "3",
+      "5",
+      "section*.81"
+    ],
+    "nt:masssq": [
+      "3",
+      "5",
+      "section*.83"
+    ],
+    "nt:mi": [
+      "1",
+      "2",
+      "section*.9"
+    ],
+    "nt:mnext": [
+      "1",
+      "2",
+      "section*.11"
+    ],
+    "nt:mu": [
+      "7.2",
+      "13",
+      "section*.165"
+    ],
+    "nt:muj": [
+      "8",
+      "13",
+      "section*.168"
+    ],
+    "nt:n": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "nt:nj": [
+      "7",
+      "12",
+      "section*.156"
+    ],
+    "nt:nnext": [
+      "7",
+      "12",
+      "section*.157"
+    ],
+    "nt:node": [
+      "8",
+      "14",
+      "section*.177"
+    ],
+    "nt:nprime": [
+      "7",
+      "12",
+      "section*.159"
+    ],
+    "nt:nzero": [
+      "7",
+      "12",
+      "section*.154"
+    ],
+    "nt:p": [
+      "6",
+      "11",
+      "section*.140"
+    ],
+    "nt:penalty": [
+      "4",
+      "7",
+      "section*.110"
+    ],
+    "nt:pfroms": [
+      "5",
+      "10",
+      "section*.118"
+    ],
+    "nt:pfromv": [
+      "5",
+      "10",
+      "section*.119"
+    ],
+    "nt:positive": [
+      "3",
+      "4",
+      "section*.76"
+    ],
+    "nt:prefix": [
+      "8.1",
+      "15",
+      "section*.187"
+    ],
+    "nt:pright": [
+      "4",
+      "7",
+      "section*.104"
+    ],
+    "nt:prime": [
+      "4",
+      "6",
+      "section*.96"
+    ],
+    "nt:prob": [
+      "2",
+      "4",
+      "section*.60"
+    ],
+    "nt:ptent": [
+      "4",
+      "6",
+      "section*.98"
+    ],
+    "nt:pz": [
+      "4",
+      "6",
+      "section*.100"
+    ],
+    "nt:q": [
+      "3",
+      "4",
+      "section*.74"
+    ],
+    "nt:rcontrol": [
+      "9",
+      "16",
+      "section*.191"
+    ],
+    "nt:readlength": [
+      "4",
+      "6",
+      "section*.92"
+    ],
+    "nt:realLine": [
+      "2",
+      "3",
+      "section*.46"
+    ],
+    "nt:realarg": [
+      "2",
+      "3",
+      "section*.49"
+    ],
+    "nt:retained": [
+      "6",
+      "11",
+      "section*.137"
+    ],
+    "nt:rho": [
+      "8",
+      "14",
+      "section*.180"
+    ],
+    "nt:rootindex": [
+      "3",
+      "4",
+      "section*.71"
+    ],
+    "nt:rzero": [
+      "8",
+      "15",
+      "section*.185"
+    ],
+    "nt:sep": [
+      "5",
+      "10",
+      "section*.122"
+    ],
+    "nt:sim": [
+      "2",
+      "4",
+      "section*.70"
+    ],
+    "nt:steps": [
+      "3",
+      "4",
+      "section*.72"
+    ],
+    "nt:t": [
+      "6",
+      "11",
+      "section*.130"
+    ],
+    "nt:tent": [
+      "3",
+      "4",
+      "section*.75"
+    ],
+    "nt:theta": [
+      "1.1",
+      "2",
+      "section*.34"
+    ],
+    "nt:thin": [
+      "8",
+      "13",
+      "section*.169"
+    ],
+    "nt:tright": [
+      "4",
+      "7",
+      "section*.106"
+    ],
+    "nt:tu": [
+      "4",
+      "6",
+      "section*.102"
+    ],
+    "nt:u": [
+      "8",
+      "14",
+      "section*.182"
+    ],
+    "nt:uj": [
+      "4",
+      "6",
+      "section*.103"
+    ],
+    "nt:unit": [
+      "2",
+      "4",
+      "section*.58"
+    ],
+    "nt:uright": [
+      "4",
+      "7",
+      "section*.107"
+    ],
+    "nt:visible": [
+      "1",
+      "2",
+      "section*.17"
+    ],
+    "nt:w": [
+      "1",
+      "2",
+      "section*.19"
+    ],
+    "nt:w1": [
+      "1.1",
+      "2",
+      "section*.30"
+    ],
+    "nt:w2": [
+      "1.1",
+      "2",
+      "section*.31"
+    ],
+    "nt:xj": [
+      "3",
+      "5",
+      "section*.84"
+    ],
+    "nt:xnext": [
+      "3",
+      "5",
+      "section*.86"
+    ],
+    "nt:xone": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:xtwo": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "nt:xy": [
+      "4",
+      "6",
+      "section*.94"
+    ],
+    "nt:y": [
+      "4",
+      "6",
+      "section*.95"
+    ],
+    "nt:yj": [
+      "3",
+      "5",
+      "section*.85"
+    ],
+    "nt:ynext": [
+      "3",
+      "5",
+      "section*.87"
+    ],
+    "nt:yprime": [
+      "4",
+      "6",
+      "section*.97"
+    ],
+    "nt:zj": [
+      "4",
+      "6",
+      "section*.101"
+    ],
+    "nt:zright": [
+      "4",
+      "7",
+      "section*.105"
+    ],
+    "nt:ztent": [
+      "4",
+      "6",
+      "section*.99"
+    ],
+    "sec:blocks": [
+      "7",
+      "12",
+      "section.7"
+    ],
+    "sec:controls": [
+      "9",
+      "16",
+      "section.9"
+    ],
+    "sec:cubic": [
+      "5",
+      "9",
+      "section.5"
+    ],
+    "sec:gain": [
+      "6",
+      "10",
+      "section.6"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:measure": [
+      "8",
+      "13",
+      "section.8"
+    ],
+    "sec:model": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:ordinary": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:trials": [
+      "8.1",
+      "15",
+      "subsection.8.1"
+    ],
+    "sec:upper": [
+      "4",
+      "6",
+      "section.4"
+    ]
+  },
+  "pdf": "f7f59fbb0204fc6d9db24847b82620fdba85718f23c8788c03fc0326ace8d721",
+  "review": {
+    "items": {
+      "70:\\mathcalH^{H_0}": {
+        "reason": "covered by the row for Hausdorff measure with a gauge",
+        "row": 26
+      }
+    },
+    "source": "e167ac266dcf95d1337d6ef1355868a7be6353ace26f62e2491c127c7126de56"
+  },
+  "source": "e167ac266dcf95d1337d6ef1355868a7be6353ace26f62e2491c127c7126de56",
+  "version": "1.0"
+}
